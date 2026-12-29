@@ -38,11 +38,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
 
-  <link rel="preload" href="./css/base.v29.min.css" as="style" />
-  <link rel="preload" href="./css/csm-theme.v29.min.css" as="style" />
+  <link rel="preload" href="./css/base.v30.min.css" as="style" />
+  <link rel="preload" href="./css/csm-theme.v30.min.css" as="style" />
   <link rel="preload" href="./assets/banner-squad.png" as="image" />
-  <link rel="stylesheet" href="./css/base.v29.min.css" />
-  <link rel="stylesheet" href="./css/csm-theme.v29.min.css" />
+  <link rel="stylesheet" href="./css/base.v30.min.css" />
+  <link rel="stylesheet" href="./css/csm-theme.v30.min.css" />
   <script>try{if(localStorage.getItem('hanzi_csm_ink_noir_v11')==='1'){document.documentElement.classList.add('csm-ink-noir','csm-noir-boot');}}catch(e){}</script>
 </head>
 <body data-active-view="dashboard">
@@ -187,6 +187,9 @@
         {"src":"./assets/wing-s2.webp","pos":"center 22%","label":"SMILE","acc":"⛓"},
         {"src":"./assets/wing-s3.webp","pos":"center 22%","label":"NO COUNTRY","acc":"⚡"},
         {"src":"./assets/wing-s4.webp","pos":"center 22%","label":"DEVIL EYE","acc":"★"},
+        {"src":"./assets/strip-01.webp","pos":"center 30%","label":"RIPCORD · POCHITA","acc":"⚡"},
+        {"src":"./assets/strip-02.webp","pos":"center 30%","label":"FINAL MISSION · DIV.4","acc":"⛓"},
+        {"src":"./assets/strip-03.webp","pos":"center 30%","label":"SPECIAL DIV. 4 · 漢字","acc":"★"},
         {"src":"./assets/wing-g01.jpg","pos":"center 18%","label":"DEVIL CONTRACT","acc":"⚡"},
         {"src":"./assets/wing-g02.jpg","pos":"center 18%","label":"PUBLIC SAFETY","acc":"⛓"},
         {"src":"./assets/wing-g03.jpg","pos":"center 18%","label":"BLOOD & INK","acc":"★"},
@@ -306,6 +309,16 @@
           }
           result[vk] = viewCfg;
         }
+        result.strip = [0, 1, 2].map(function (si) {
+          const pick = deck[(cursor + si) % deck.length];
+          const num = String(si + 1).padStart(2, '0');
+          return {
+            src: pick.src,
+            pos: pick.pos || 'center 22%',
+            num: num,
+            label: pick.label
+          };
+        });
         return result;
       }
 
@@ -361,7 +374,29 @@
         }
         window.__csmWingsAppliedView = viewName;
         window.__csmWingsAppliedDate = cacheKey;
+        applyStripSync();
       }
+
+      function applyStripSync() {
+        const items = getDailyMap().strip;
+        if (!items) return;
+        for (let i = 0; i < 3; i++) {
+          const it = items[i];
+          if (!it) continue;
+          const img = document.getElementById('nzImg' + (i + 1));
+          const cap = document.getElementById('nzCap' + (i + 1));
+          if (img) {
+            if (img.getAttribute('src') !== it.src) img.setAttribute('src', it.src);
+            img.style.objectPosition = it.pos || 'center 22%';
+            img.alt = it.label || 'PSB-04 Zine Panel';
+          }
+          if (cap) {
+            cap.dataset.dailyLocked = '1';
+            cap.innerHTML = '<span>' + esc(it.num) + '</span>' + esc(it.label);
+          }
+        }
+      }
+      window.__CSM_APPLY_DAILY_STRIP__ = applyStripSync;
 
       function warmPredecodeOtherTabs() {
         if (window.innerWidth < 1320) return;
@@ -876,20 +911,21 @@
       </div>
 
       <!-- NANA Punk-Manga Zine Visual Strip (Visible in NANA Theme) -->
-      <div class="nana-zine-strip" aria-label="NANA Zine Art Panels">
+      <div class="nana-zine-strip" aria-label="PSB-04 Daily Manga Panels">
         <div class="nz-panel">
-          <img decoding="async" src="./assets/strip-01.webp" alt="Black Stones Live Stage Manga Panel" loading="lazy" />
-          <div class="nz-caption"><span>01</span>BLACK STONES · LIVE</div>
+          <img id="nzImg1" loading="eager" decoding="async" alt="PSB-04 Daily Panel 01" />
+          <div class="nz-caption" id="nzCap1"><span>01</span>PSB-04</div>
         </div>
         <div class="nz-panel">
-          <img decoding="async" src="./assets/strip-02.webp" alt="Room 707 Tokyo Night Window Manga Panel" loading="lazy" />
-          <div class="nz-caption"><span>02</span>ROOM 707 · TOKYO NIGHT</div>
+          <img id="nzImg2" loading="eager" decoding="async" alt="PSB-04 Daily Panel 02" />
+          <div class="nz-caption" id="nzCap2"><span>02</span>PSB-04</div>
         </div>
         <div class="nz-panel">
-          <img decoding="async" src="./assets/strip-03.webp" alt="NANA Guitar &amp; Black Rose Manga Panel" loading="lazy" />
-          <div class="nz-caption"><span>03</span>ROSE &amp; VINYL · 漢字</div>
+          <img id="nzImg3" loading="eager" decoding="async" alt="PSB-04 Daily Panel 03" />
+          <div class="nz-caption" id="nzCap3"><span>03</span>PSB-04</div>
         </div>
       </div>
+      <script>if(window.__CSM_APPLY_DAILY_STRIP__)window.__CSM_APPLY_DAILY_STRIP__();</script>
 
       <!-- 365-Day Study Heatmap Card -->
       <div class="cutout-card heatmap-card">
@@ -2331,20 +2367,19 @@
     <div class="csm-cinema-bar bottom">PUBLIC SAFETY SPECIAL DIVISION 4 // CHAINSAW MAN ARCHIVE</div>
   </div>
 
-  <div id="csmNoirVeil" class="csm-noir-veil" aria-hidden="true"></div>
 
   <!-- Modular Minified JS Bundles (v24 Architecture — Deferred In-Order Execution) -->
-  <script src="./js/01-state-tts.v29.min.js" defer></script>
-  <script src="./js/02-srs-core.v29.min.js" defer></script>
-  <script src="./js/03-review-combat.v29.min.js" defer></script>
-  <script src="./js/04-vocab-sync-podcast.v29.min.js" defer></script>
-  <script src="./js/05-csm-tactile.v29.min.js" defer></script>
-  <script src="./js/06-v24-pro.v29.min.js" defer></script>
-  <script src="./js/06-v26-pro.v29.min.js" defer></script>
+  <script src="./js/01-state-tts.v30.min.js" defer></script>
+  <script src="./js/02-srs-core.v30.min.js" defer></script>
+  <script src="./js/03-review-combat.v30.min.js" defer></script>
+  <script src="./js/04-vocab-sync-podcast.v30.min.js" defer></script>
+  <script src="./js/05-csm-tactile.v30.min.js" defer></script>
+  <script src="./js/06-v24-pro.v30.min.js" defer></script>
+  <script src="./js/06-v26-pro.v30.min.js" defer></script>
   <script>
     if (location.search.indexOf('selftest=1') !== -1) {
       var st = document.createElement('script');
-      st.src = './js/selftest.v29.js';
+      st.src = './js/selftest.v30.js';
       st.defer = true;
       document.body.appendChild(st);
     }

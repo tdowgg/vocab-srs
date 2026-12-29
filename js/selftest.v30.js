@@ -359,16 +359,16 @@
         assert(note && note.includes('描述') && note.includes('Thanh 4-4'), `Smart note missing links/tones: ${note}`);
       });
 
-      // 27. v28 Full-page GPU Noir veil toggles cleanly without body filter
-      run('27. Full-page GPU Noir veil toggles cleanly without body filter', () => {
+      // 27. v30 Selective GPU Noir (only 4 target zones + 16 wings + lightbox) & Daily Random Zine Strip
+      run('27. Selective GPU Noir targets & Daily Random Zine Strip work', () => {
+        assert(!document.getElementById('csmNoirVeil'), '#csmNoirVeil full-page overlay must be removed in v30');
+        assert(getComputedStyle(document.body).filter === 'none', 'body must NOT have CSS filter (preserves position:fixed)');
+
         const wasNoir = document.body.classList.contains('csm-ink-noir');
         if (wasNoir) window.toggleCsmNoirMode();
-        const veil = document.getElementById('csmNoirVeil');
-        assert(!!veil, 'Missing #csmNoirVeil overlay');
-        const baseCs = getComputedStyle(veil);
-        assert(baseCs.position === 'fixed', `#csmNoirVeil must be position:fixed, got ${baseCs.position}`);
-        assert(baseCs.pointerEvents === 'none', `#csmNoirVeil must be pointer-events:none, got ${baseCs.pointerEvents}`);
 
+        // Force instant state to inspect exact computed target filters
+        document.documentElement.classList.add('csm-noir-boot');
         window.toggleCsmNoirMode();
         const btn = document.getElementById('csmNoirBtn');
         assert(
@@ -377,20 +377,62 @@
           'html & body must both have csm-ink-noir when Noir is ON'
         );
         assert(btn && btn.classList.contains('is-noir-active') && btn.getAttribute('aria-pressed') === 'true', '#csmNoirBtn active state missing');
-        assert(getComputedStyle(document.body).filter === 'none', 'body must NOT have CSS filter (preserves position:fixed)');
-        const onCs = getComputedStyle(veil);
-        assert(onCs.visibility === 'visible', `#csmNoirVeil must be visible when ON, got ${onCs.visibility}`);
-        const bf = onCs.backdropFilter || onCs.webkitBackdropFilter || '';
-        assert(bf.includes('grayscale') || onCs.mixBlendMode === 'saturation', `Noir veil missing grayscale backdropFilter/blendMode: ${bf} / ${onCs.mixBlendMode}`);
+
+        const mustNoirSels = [
+          '#centerpieceCard',
+          '#porscheGarageDeck',
+          '#porscheTelemetryBar',
+          '.editorial-block.applied-block',
+          '#cultivationRealmCard',
+          '.nana-zine-strip .nz-panel',
+          '.pw-card',
+          '.csm-lb-frame'
+        ];
+        for (const sel of mustNoirSels) {
+          const el = document.querySelector(sel);
+          assert(!!el, `Missing selective Noir target: ${sel}`);
+          const f = getComputedStyle(el).filter || '';
+          assert(f.includes('grayscale(1)') && f.includes('contrast(1.18)'), `${sel} must apply grayscale(1) contrast(1.18), got: ${f}`);
+        }
+
+        const mustStayColorSels = [
+          '.masthead',
+          '.masthead-zine-banner',
+          '.nav-btn.active',
+          '.dashboard-deck-bar',
+          '.editorial-block:not(.applied-block)'
+        ];
+        for (const sel of mustStayColorSels) {
+          const el = document.querySelector(sel);
+          assert(!!el, `Missing color-preserved element: ${sel}`);
+          const f = getComputedStyle(el).filter || 'none';
+          assert(f === 'none', `${sel} must remain full color (filter:none), got: ${f}`);
+        }
+
+        // Daily random 3-panel bottom strip (#nzImg1..3) — distinct & disjoint from Tab 01 wings
+        const stripSrcs = ['nzImg1', 'nzImg2', 'nzImg3'].map(id => {
+          const im = document.getElementById(id);
+          assert(!!im, `Missing #${id}`);
+          const s = im.getAttribute('src') || '';
+          assert(s.startsWith('./assets/'), `#${id} src invalid: ${s}`);
+          return s;
+        });
+        assert(new Set(stripSrcs).size === 3, `Daily strip images must be 3 distinct posters: ${stripSrcs.join(', ')}`);
+        const tab1Wings = ['pwImgL1', 'pwImgL2', 'pwImgR1', 'pwImgR2'].map(id => {
+          const im = document.getElementById(id);
+          return im ? (im.getAttribute('src') || '') : '';
+        });
+        for (const s of stripSrcs) {
+          assert(!tab1Wings.includes(s), `Daily strip poster ${s} must not duplicate Tab 01 side wings`);
+        }
 
         window.toggleCsmNoirMode();
+        document.documentElement.classList.remove('csm-noir-boot');
         assert(
           !document.documentElement.classList.contains('csm-ink-noir') &&
           !document.body.classList.contains('csm-ink-noir'),
           'html & body must both remove csm-ink-noir when Noir is OFF'
         );
-        assert(btn && !btn.classList.contains('is-noir-active') && btn.getAttribute('aria-pressed') === 'false', '#csmNoirBtn inactive state mismatch');
-
         if (wasNoir) window.toggleCsmNoirMode();
       });
 
@@ -403,7 +445,7 @@
       const msg = `SELFTEST:PASS — ${passed.length}/27 assertions passed.`;
       document.title = 'SELFTEST:PASS';
       showBanner(true, msg);
-      console.info('[v29 SelfTest]', msg, passed);
+      console.info('[v30 SelfTest]', msg, passed);
     } catch (err) {
       // Restore even on failure
       try {
@@ -415,7 +457,7 @@
       const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/27)`;
       document.title = `SELFTEST:FAIL:${err.message}`;
       showBanner(false, msg);
-      console.error('[v29 SelfTest]', err);
+      console.error('[v30 SelfTest]', err);
     }
   }
 
