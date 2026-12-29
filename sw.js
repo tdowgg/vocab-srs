@@ -1,18 +1,18 @@
-const CACHE_NAME = 'dylan-srs-pwa-v28.0';
+const CACHE_NAME = 'dylan-srs-pwa-v29.0';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/base.v28.min.css',
-  './css/csm-theme.v28.min.css',
-  './js/01-state-tts.v28.min.js',
-  './js/02-srs-core.v28.min.js',
-  './js/03-review-combat.v28.min.js',
-  './js/04-vocab-sync-podcast.v28.min.js',
-  './js/05-csm-tactile.v28.min.js',
-  './js/06-v24-pro.v28.min.js',
-  './js/06-v26-pro.v28.min.js',
+  './css/base.v29.min.css',
+  './css/csm-theme.v29.min.css',
+  './js/01-state-tts.v29.min.js',
+  './js/02-srs-core.v29.min.js',
+  './js/03-review-combat.v29.min.js',
+  './js/04-vocab-sync-podcast.v29.min.js',
+  './js/05-csm-tactile.v29.min.js',
+  './js/06-v24-pro.v29.min.js',
+  './js/06-v26-pro.v29.min.js',
   './assets/banner-samurai.webp',
   './assets/banner-squad.png',
   './assets/csm-denji-run.png',

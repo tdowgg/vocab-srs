@@ -278,12 +278,34 @@
         assert(Boolean(document.getElementById('pcTwoWayShadowToggle')), 'Missing #pcTwoWayShadowToggle');
       });
 
-      // 23. v27 Mask BOTH Hanzi AND Pinyin in meaning (no HTML tag corruption)
-      run('23. maskTargetInMeaning masks both Hanzi and Pinyin safely', () => {
+      // 23. v29 Mask BOTH Hanzi AND Pinyin comprehensively (apostrophe, sandhi, compound, example, Vietnamese-safe)
+      run('23. maskTargetInMeaning & Example mask Hanzi and Pinyin safely', () => {
         const masked = maskTargetInMeaning('Kể lại (ví dụ: 叙述经过 xùshù jīngguò · 如实叙述 rúshí xùshù)', '叙述', 'xù shù');
         assert(!masked.includes('叙述'), 'Hanzi must be masked in meaning');
         assert(!/xù\s*shù/i.test(masked), 'Tone-marked Pinyin must be masked in meaning');
         assert(masked.includes('<strong style="color:var(--crimson);">[ ___ ]</strong>'), 'Mask placeholder HTML must stay intact');
+
+        const xia1 = maskTargetInMeaning("Hẹp hòi, nhỏ nhen (ví dụ: 心胸狭隘 xīnxiōng xiá'ài – lòng dạ hẹp hòi) Chật hẹp (ví dụ: 眼界狭隘 yǎnjiè xiá'ài – tầm nhìn hạn hẹp)", '狭隘', "xiá'ài");
+        assert(!xia1.includes('狭隘') && !/xiá/i.test(xia1) && !/&#39;ài/i.test(xia1), `Apostrophe pinyin leaked (xiá'ài): ${xia1}`);
+        assert(xia1.includes('xīnxiōng') && xia1.includes('yǎnjiè'), 'Sibling pinyin must stay visible');
+
+        const xia2 = maskTargetInMeaning("Hẹp hòi (ví dụ: 心胸狭隘 xīnxiōng xiá'ài – hẹp)", '狭隘', 'xiá ài');
+        assert(!xia2.includes('狭隘') && !/xiá/i.test(xia2), `Space-split pinyin failed to mask apostrophe variant: ${xia2}`);
+
+        const byey = maskTargetInMeaning("Không nói cũng hiểu (ví dụ: 不言而喻 bùyán'éryù – rõ ràng)", '不言而喻', 'bù yán ér yù');
+        assert(!byey.includes('不言而喻') && !/bùyán/i.test(byey) && !/éryù/i.test(byey), `Multi-syllable apostrophe leaked: ${byey}`);
+
+        const sandhi = maskTargetInMeaning('Nhất định (ví dụ: 一定会来 yídìng huì lái – sẽ đến)', '一定', 'yī dìng');
+        assert(!sandhi.includes('一定') && !/yídìng/i.test(sandhi) && sandhi.includes('huì lái'), `Tone sandhi leaked: ${sandhi}`);
+
+        const shuan = maskTargetInMeaning('Nhúng lẩu (ví dụ: 涮羊肉 shuànyángròu – lẩu cừu)', '涮', 'shuàn');
+        assert(!shuan.includes('涮') && !/shuàn/i.test(shuan) && shuan.includes('yángròu'), `Single-syllable compound leaked: ${shuan}`);
+
+        const viSafe = maskTargetInMeaning('Tài năng vượt trội (ví dụ: 太 tàidà – quá lớn; 才能 cáinéng – tài năng)', '太', 'tài');
+        assert(viSafe.includes('Tài năng vượt trội') && viSafe.includes('tài năng') && !/tàidà/i.test(viSafe), `Vietnamese false positive or example leak: ${viSafe}`);
+
+        const exMasked = maskTargetInExample("<img src=x> 心胸狭隘 xīnxiōng xiá'ài", '狭隘', "xiá'ài");
+        assert(!exMasked.includes('<img') && !exMasked.includes('狭隘') && !/xiá/i.test(exMasked) && exMasked.includes('[ ______ ]'), `maskTargetInExample failed: ${exMasked}`);
       });
 
       // 24. v27 Săn Quỷ uncapped (returns true total > 12)
@@ -381,7 +403,7 @@
       const msg = `SELFTEST:PASS — ${passed.length}/27 assertions passed.`;
       document.title = 'SELFTEST:PASS';
       showBanner(true, msg);
-      console.info('[v28 SelfTest]', msg, passed);
+      console.info('[v29 SelfTest]', msg, passed);
     } catch (err) {
       // Restore even on failure
       try {
@@ -393,7 +415,7 @@
       const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/27)`;
       document.title = `SELFTEST:FAIL:${err.message}`;
       showBanner(false, msg);
-      console.error('[v28 SelfTest]', err);
+      console.error('[v29 SelfTest]', err);
     }
   }
 
