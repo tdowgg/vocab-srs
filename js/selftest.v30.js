@@ -36,6 +36,10 @@
       fn();
       passed.push(name);
     };
+    const runAsync = async (name, fn) => {
+      await fn();
+      passed.push(name);
+    };
 
     try {
       // 1. Architecture & Dead-Code Purge Checks
@@ -360,17 +364,16 @@
       });
 
       // 27. v30 Selective GPU Noir (only 4 target zones + 16 wings + lightbox) & Daily Random Zine Strip
-      run('27. Selective GPU Noir targets & Daily Random Zine Strip work', () => {
+      await runAsync('27. Selective GPU Noir targets & Daily Random Zine Strip work', async () => {
         assert(!document.getElementById('csmNoirVeil'), '#csmNoirVeil full-page overlay must be removed in v30');
         assert(getComputedStyle(document.body).filter === 'none', 'body must NOT have CSS filter (preserves position:fixed)');
 
         const wasNoir = document.body.classList.contains('csm-ink-noir');
         if (wasNoir) window.toggleCsmNoirMode();
 
-        // Verify toggleCsmNoirMode toggles classes smoothly, then add csm-noir-boot to flush settled target styles
+        // Trigger the real production toggle & wait for the 0.42s CSS transition to finish
         window.toggleCsmNoirMode();
-        document.documentElement.classList.add('csm-noir-boot');
-        void document.body.offsetHeight;
+        await new Promise(r => setTimeout(r, 560));
         const btn = document.getElementById('csmNoirBtn');
         assert(
           document.documentElement.classList.contains('csm-ink-noir') &&
