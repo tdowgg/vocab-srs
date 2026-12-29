@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="csm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Dylan松阳 — Ứng dụng học từ vựng tiếng Trung SRS thế hệ mới (FSRS 4.5 & SM-2), luyện gõ Hán tự, gõ Việt 3 lượt, nghe chép chính tả, chấm phát âm, vẽ nét và đồng bộ đám mây." />
+  <link rel="canonical" href="https://tdowgg.github.io/vocab-srs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dylan松阳 — Kho Từ Vựng Tiếng Trung SRS (FSRS 4.5)" />
+  <meta property="og:description" content="Học từ vựng tiếng Trung thông minh với FSRS 4.5, gõ không dùng chuột, Săn Quỷ, Cặp nhầm, Podcast Shadowing và đồng bộ đám mây." />
+  <meta property="og:url" content="https://tdowgg.github.io/vocab-srs/" />
+  <meta property="og:image" content="https://tdowgg.github.io/vocab-srs/assets/banner-squad.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Dylan松阳 — Kho Từ Vựng Cá Nhân</title>
+  <meta name="apple-mobile-web-app-title" content="Dylan松阳" />
+  <meta name="application-name" content="Dylan松阳" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icon-64.png" />
+  <link rel="shortcut icon" type="image/png" href="./assets/icon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+
+  <!-- Fonts: Crisp Vietnamese Sans (Plus Jakarta Sans) + Geometric Manga Display (Space Grotesk / Chakra Petch) + Multi-Style Hanzi (Noto Sans SC / LXGW WenKai / Noto Serif SC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+JP:wght@700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Optional CDN Libraries (App degrades gracefully if opened 100% offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
+
+  <link rel="preload" href="./css/base.v28.min.css" as="style" />
+  <link rel="preload" href="./css/csm-theme.v28.min.css" as="style" />
+  <link rel="preload" href="./assets/banner-squad.png" as="image" />
+  <link rel="stylesheet" href="./css/base.v28.min.css" />
+  <link rel="stylesheet" href="./css/csm-theme.v28.min.css" />
+  <script>try{if(localStorage.getItem('hanzi_csm_ink_noir_v11')==='1'){document.documentElement.classList.add('csm-ink-noir','csm-noir-boot');}}catch(e){}</script>
+</head>
+<body data-active-view="dashboard">
+  <div class="toast-stack" id="toastStack"></div>
+  <div class="porsche-race-stage" id="porscheRaceStage" aria-hidden="true">
+    <canvas class="porsche-fx-canvas fx-under" id="porscheTrackCanvas"></canvas>
+    <canvas class="porsche-fx-canvas fx-over" id="porscheOverCanvas"></canvas>
+  </div>
+  <!-- Legacy duplicate #artLightboxModal removed in v24 -->
+
+  <!-- WIDESCREEN PUNK ZINE OUTER SIDE COLLAGE (PRE-PAINT DAILY RANDOM — ZERO SWAP FLASH) -->
+  <div class="punk-side-wings" id="punkSideWings" aria-hidden="true">
+    <!-- LEFT GUTTER WING -->
+    <aside class="punk-wing pw-left">
+      <div class="pw-spine pw-spine-left" id="pwSpineLeft"></div>
+      <div class="pw-stack">
+        <div class="pw-card pw-tilt-l1">
+          <span class="pw-tape pw-tape-dark"></span>
+          <div class="pw-img-wrap pw-img-tall" id="pwWrapL1">
+            <img loading="eager" fetchpriority="high" decoding="sync" id="pwImgL1" alt="" />
+          </div>
+          <div class="pw-caption">
+            <span id="pwCapL1"></span>
+            <span class="pw-accent" id="pwAccL1">⚡</span>
+          </div>
+        </div>
+
+        <div class="pw-connector" id="pwConnL">⚡ DIV.4 ⚡</div>
+
+        <div class="pw-card pw-card-crimson pw-tilt-l2">
+          <svg class="pw-pin pw-pin-left" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 10H52C56.4 10 60 13.6 60 18C60 22.4 56.4 26 52 26H18" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 10H52C56.4 10 60 13.6 60 18C60 22.4 56.4 26 52 26H18" stroke="#e4e4e7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="11" cy="18" r="7" fill="#d4d4d8" stroke="#0b0b0c" stroke-width="2.4"/>
+            <circle cx="11" cy="18" r="2.5" fill="#0b0b0c"/>
+          </svg>
+          <div class="pw-img-wrap pw-img-compact" id="pwWrapL2">
+            <img loading="eager" fetchpriority="high" decoding="sync" id="pwImgL2" alt="" />
+          </div>
+          <div class="pw-caption">
+            <span id="pwCapL2"></span>
+            <span class="pw-accent" id="pwAccL2">⛓</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT GUTTER WING -->
+    <aside class="punk-wing pw-right">
+      <div class="pw-stack">
+        <div class="pw-card pw-card-dark pw-tilt-r1">
+          <span class="pw-tape pw-tape-crimson"></span>
+          <div class="pw-img-wrap pw-img-blast" id="pwWrapR1">
+            <img loading="eager" fetchpriority="high" decoding="sync" id="pwImgR1" alt="" />
+          </div>
+          <div class="pw-caption">
+            <span id="pwCapR1"></span>
+            <span class="pw-accent" id="pwAccR1">★</span>
+          </div>
+        </div>
+
+        <div class="pw-connector" id="pwConnR">⛓ RIPCORD ⛓</div>
+
+        <div class="pw-card pw-tilt-r2">
+          <svg class="pw-pin pw-pin-right" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 10H52C56.4 10 60 13.6 60 18C60 22.4 56.4 26 52 26H18" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 10H52C56.4 10 60 13.6 60 18C60 22.4 56.4 26 52 26H18" stroke="#e4e4e7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="11" cy="18" r="7" fill="#d4d4d8" stroke="#0b0b0c" stroke-width="2.4"/>
+            <circle cx="11" cy="18" r="2.5" fill="#0b0b0c"/>
+          </svg>
+          <div class="pw-img-wrap pw-img-tall" id="pwWrapR2">
+            <img loading="eager" fetchpriority="high" decoding="sync" id="pwImgR2" alt="" />
+            <span class="pw-stamp" id="pwStampR2">PSB-04</span>
+          </div>
+          <div class="pw-caption">
+            <span id="pwCapR2"></span>
+            <span class="pw-accent" id="pwAccR2">⚡</span>
+          </div>
+        </div>
+      </div>
+      <div class="pw-spine pw-spine-right" id="pwSpineRight"></div>
+    </aside>
+  </div>
+  <script>
+    /* v22 — SYNCHRONOUS PRE-PAINT DAILY SIDE-WING ENGINE (ZERO IMAGE SWAP / ZERO HITCH) */
+    (function () {
+      const VIEW_FRAMES = {
+        dashboard: {
+          spineL: ['公安対魔特異4課', 'PUBLIC SAFETY', 'チェンソーマン'],
+          spineR: ['SPECIAL DIV. 04', 'RIPCORD PROTOCOL', 'チェンソーマン'],
+          connL: '⚡ DIV.4 ⚡',
+          connR: '⛓ RIPCORD ⛓',
+          numOffset: 1,
+          wraps: { l1: 'pw-img-tall', l2: 'pw-img-compact', r1: 'pw-img-blast', r2: 'pw-img-tall' },
+          stamp: 'PSB-04'
+        },
+        review: {
+          spineL: ['DEVIL HUNTER', 'SRS COMBAT', '公安4課'],
+          spineR: ['CHAINSAW MAN', 'BLOOD & INK', 'チェンソーマン'],
+          connL: '⛓ HUNT ⛓',
+          connR: '⚡ SRS ⚡',
+          numOffset: 5,
+          wraps: { l1: 'pw-img-compact', l2: 'pw-img-compact', r1: 'pw-img-compact', r2: 'pw-img-compact' },
+          stamp: 'OK'
+        },
+        vocab: {
+          spineL: ['CLASSIFIED FILE', 'HANZI ARCHIVE', '公安省'],
+          spineR: ['DOSSIER VOL.01', 'TOKYO WARD', 'チェンソーマン'],
+          connL: '⚡ FILE ⚡',
+          connR: '⛓ VOL.1 ⛓',
+          numOffset: 9,
+          wraps: { l1: 'pw-img-tall', l2: 'pw-img-compact', r1: 'pw-img-compact', r2: 'pw-img-tall' },
+          stamp: 'DIV.4'
+        },
+        sync: {
+          spineL: ['ENCRYPTED SYNC', 'FIELD REPORT', '公安4課'],
+          spineR: ['BACKUP VAULT', 'CHAINSAW MAN', 'チェンソーマン'],
+          connL: '⛓ SYNC ⛓',
+          connR: '⚡ VAULT ⚡',
+          numOffset: 13,
+          wraps: { l1: 'pw-img-tall', l2: 'pw-img-compact', r1: 'pw-img-compact', r2: 'pw-img-compact' },
+          stamp: 'READY'
+        }
+      };
+
+      // Master pool of 36 side-wing posters (16 original CSM posters + 20 Google Drive posters)
+      // Center banner (./assets/banner-squad.png) is strictly fixed and NEVER part of this pool.
+      const MASTER_POOL = [
+        {"src":"./assets/wing-d1.webp","pos":"center 18%","label":"WAR DEVIL","acc":"⚡"},
+        {"src":"./assets/wing-d2.webp","pos":"center 25%","label":"SHARK BEAM","acc":"⛓"},
+        {"src":"./assets/wing-d3.webp","pos":"center 22%","label":"LONG DREAM","acc":"★"},
+        {"src":"./assets/wing-d4.webp","pos":"center 18%","label":"CONTROL","acc":"⚡"},
+        {"src":"./assets/wing-r1.webp","pos":"center 20%","label":"PULP DEVIL","acc":"⚡"},
+        {"src":"./assets/wing-r2.webp","pos":"center 20%","label":"BLOOD FIEND","acc":"⛓"},
+        {"src":"./assets/wing-r3.webp","pos":"center 22%","label":"MAKIMA EYE","acc":"⚡"},
+        {"src":"./assets/wing-r4.webp","pos":"center 20%","label":"SQUAD 04","acc":"★"},
+        {"src":"./assets/wing-v1.webp","pos":"center 18%","label":"THE MENU","acc":"⚡"},
+        {"src":"./assets/wing-v2.webp","pos":"center 20%","label":"BLADE EDGE","acc":"⛓"},
+        {"src":"./assets/wing-v3.webp","pos":"center 22%","label":"OPEN DOOR","acc":"⚡"},
+        {"src":"./assets/wing-v4.webp","pos":"center 18%","label":"WEB TRAP","acc":"★"},
+        {"src":"./assets/wing-s1.webp","pos":"center 18%","label":"KOBENI","acc":"⚡"},
+        {"src":"./assets/wing-s2.webp","pos":"center 22%","label":"SMILE","acc":"⛓"},
+        {"src":"./assets/wing-s3.webp","pos":"center 22%","label":"NO COUNTRY","acc":"⚡"},
+        {"src":"./assets/wing-s4.webp","pos":"center 22%","label":"DEVIL EYE","acc":"★"},
+        {"src":"./assets/wing-g01.jpg","pos":"center 18%","label":"DEVIL CONTRACT","acc":"⚡"},
+        {"src":"./assets/wing-g02.jpg","pos":"center 18%","label":"PUBLIC SAFETY","acc":"⛓"},
+        {"src":"./assets/wing-g03.jpg","pos":"center 18%","label":"BLOOD & INK","acc":"★"},
+        {"src":"./assets/wing-g04.jpg","pos":"center 18%","label":"RIPCORD ZERO","acc":"⚡"},
+        {"src":"./assets/wing-g05.jpg","pos":"center 18%","label":"TOKYO WARD","acc":"⛓"},
+        {"src":"./assets/wing-g06.jpg","pos":"center 18%","label":"SHIBUYA DUSK","acc":"★"},
+        {"src":"./assets/wing-g07.jpg","pos":"center 18%","label":"SPECIAL DIV.4","acc":"⚡"},
+        {"src":"./assets/wing-g08.jpg","pos":"center 18%","label":"MIDNIGHT INK","acc":"⛓"},
+        {"src":"./assets/wing-g09.jpg","pos":"center 18%","label":"SCARLET BLADE","acc":"★"},
+        {"src":"./assets/wing-g10.jpg","pos":"center 18%","label":"PUNK DOSSIER","acc":"⚡"},
+        {"src":"./assets/wing-g11.jpg","pos":"center 18%","label":"CHAINSAW HEART","acc":"⛓"},
+        {"src":"./assets/wing-g12.jpg","pos":"center 18%","label":"BOMB DEVIL","acc":"★"},
+        {"src":"./assets/wing-g13.jpg","pos":"center 18%","label":"FINAL ACT","acc":"⚡"},
+        {"src":"./assets/wing-g14.jpg","pos":"center 18%","label":"CRIMSON ARCHIVE","acc":"⛓"},
+        {"src":"./assets/wing-g15.jpg","pos":"center 18%","label":"HELL CONTRACT","acc":"★"},
+        {"src":"./assets/wing-g16.jpg","pos":"center 18%","label":"NIGHT PATROL","acc":"⚡"},
+        {"src":"./assets/wing-g17.jpg","pos":"center 18%","label":"KATANA EDGE","acc":"⛓"},
+        {"src":"./assets/wing-g18.jpg","pos":"center 18%","label":"DARKNESS ARC","acc":"★"},
+        {"src":"./assets/wing-g19.jpg","pos":"center 18%","label":"CONTROL CHAIN","acc":"⚡"},
+        {"src":"./assets/wing-g20.jpg","pos":"center 18%","label":"FIEND REPORT","acc":"⛓"},
+        {"src":"./assets/wing-g21.jpg","pos":"center 18%","label":"SAW PROTOCOL","acc":"★"},
+        {"src":"./assets/wing-g22.jpg","pos":"center 18%","label":"URBAN HUNTER","acc":"⚡"},
+        {"src":"./assets/wing-g23.jpg","pos":"center 18%","label":"MRNS TOKYO","acc":"⛓"},
+        {"src":"./assets/wing-g24.jpg","pos":"center 18%","label":"ASA & DENJI","acc":"★"},
+        {"src":"./assets/wing-g25.jpg","pos":"center 18%","label":"CSM POSTER","acc":"⚡"},
+        {"src":"./assets/wing-g26.jpg","pos":"center 18%","label":"DENJI VOGUE","acc":"⛓"},
+        {"src":"./assets/wing-g27.jpg","pos":"center 18%","label":"DENJI SAW","acc":"★"},
+        {"src":"./assets/wing-g28.jpg","pos":"center 18%","label":"DENJI · CSM","acc":"⚡"},
+        {"src":"./assets/wing-g29.jpg","pos":"center 18%","label":"GOODBYE ERI","acc":"⛓"},
+        {"src":"./assets/wing-g30.jpg","pos":"center 18%","label":"CAFE NIGHT","acc":"★"},
+        {"src":"./assets/wing-g31.jpg","pos":"center 18%","label":"HERO OF HELL","acc":"⚡"},
+        {"src":"./assets/wing-g32.jpg","pos":"center 18%","label":"CSM FANART","acc":"⛓"},
+        {"src":"./assets/wing-g33.jpg","pos":"center 18%","label":"MAKIMA ART","acc":"★"},
+        {"src":"./assets/wing-g34.jpg","pos":"center 18%","label":"POCHITA","acc":"⚡"},
+        {"src":"./assets/wing-g35.jpg","pos":"center 18%","label":"POWER FLOWERS","acc":"⛓"},
+        {"src":"./assets/wing-g36.jpg","pos":"center 18%","label":"REZE · BOMB ARC","acc":"★"},
+        {"src":"./assets/wing-g37.jpg","pos":"center 18%","label":"REZE · MIDNIGHT","acc":"⚡"},
+        {"src":"./assets/wing-g38.jpg","pos":"center 18%","label":"REZE MOVIE","acc":"⛓"},
+        {"src":"./assets/wing-g39.jpg","pos":"center 18%","label":"DINO ILLUS","acc":"★"},
+        {"src":"./assets/wing-g40.jpg","pos":"center 18%","label":"INK & STEEL","acc":"⚡"},
+        {"src":"./assets/wing-g41.jpg","pos":"center 18%","label":"STATIC FEVER","acc":"⛓"},
+        {"src":"./assets/wing-g42.jpg","pos":"center 18%","label":"SHADOW UNIT","acc":"★"},
+        {"src":"./assets/wing-g43.jpg","pos":"center 18%","label":"ZERO MERCY","acc":"⚡"},
+        {"src":"./assets/wing-g44.jpg","pos":"center 18%","label":"NEON WARD","acc":"⛓"},
+        {"src":"./assets/wing-g45.jpg","pos":"center 18%","label":"PULSE ZERO","acc":"★"},
+        {"src":"./assets/wing-g46.jpg","pos":"center 18%","label":"TOKYO NOIR","acc":"⚡"},
+        {"src":"./assets/wing-g47.jpg","pos":"center 18%","label":"DEVIL ARCHIVE","acc":"⛓"},
+        {"src":"./assets/wing-g48.jpg","pos":"center 18%","label":"BLOOD MOON","acc":"★"},
+        {"src":"./assets/wing-g49.jpg","pos":"center 18%","label":"CHAIN PROTOCOL","acc":"⚡"},
+        {"src":"./assets/wing-g50.jpg","pos":"center 18%","label":"IRON FANG","acc":"⛓"},
+        {"src":"./assets/wing-g51.jpg","pos":"center 18%","label":"YORU · WAR DEVIL","acc":"★"},
+        {"src":"./assets/wing-g52.jpg","pos":"center 18%","label":"RED HORIZON","acc":"⚡"},
+        {"src":"./assets/wing-g53.jpg","pos":"center 18%","label":"FAMINE DEVIL","acc":"⛓"},
+        {"src":"./assets/wing-g54.jpg","pos":"center 18%","label":"GHOST SHIFT","acc":"★"},
+        {"src":"./assets/wing-g55.jpg","pos":"center 18%","label":"DEADLINE 04","acc":"⚡"}
+      ];
+
+      let cacheKey = '';
+      let cacheMap = null;
+      const preloadedSrcs = new Set();
+
+      function getDateKey(dateObj) {
+        const d = dateObj || new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function createPrng(seedStr) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        let a = (h || 0x9e3779b9) >>> 0;
+        return function () {
+          a = (a + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function buildMap(dateKey) {
+        const rand = createPrng('csm-wings-v25:' + dateKey);
+        const deck = MASTER_POOL.slice();
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = tmp;
+        }
+        const viewKeys = ['dashboard', 'review', 'vocab', 'sync'];
+        const slotKeys = ['l1', 'l2', 'r1', 'r2'];
+        const result = {};
+        let cursor = 0;
+        for (let vi = 0; vi < viewKeys.length; vi++) {
+          const vk = viewKeys[vi];
+          const frame = VIEW_FRAMES[vk];
+          const viewCfg = {
+            spineL: frame.spineL,
+            spineR: frame.spineR,
+            connL: frame.connL,
+            connR: frame.connR
+          };
+          for (let si = 0; si < slotKeys.length; si++) {
+            const sk = slotKeys[si];
+            const pick = deck[cursor % deck.length];
+            cursor++;
+            const num = String(frame.numOffset + si).padStart(2, '0');
+            viewCfg[sk] = {
+              src: pick.src,
+              wrap: frame.wraps[sk],
+              pos: pick.pos || 'center 20%',
+              cap: num + ' // ' + pick.label,
+              acc: pick.acc || '⚡'
+            };
+            if (sk === 'r2') viewCfg[sk].stamp = frame.stamp;
+          }
+          result[vk] = viewCfg;
+        }
+        return result;
+      }
+
+      function getDailyMap(dateKeyOverride) {
+        const key = dateKeyOverride || getDateKey();
+        if (!dateKeyOverride && cacheMap && cacheKey === key) return cacheMap;
+        const built = buildMap(key);
+        if (!dateKeyOverride) {
+          cacheKey = key;
+          cacheMap = built;
+        }
+        return built;
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function applyViewSync(viewName) {
+        const map = getDailyMap();
+        const cfg = map[viewName] || map.dashboard;
+        if (!cfg) return;
+        const slots = [['L1', cfg.l1], ['L2', cfg.l2], ['R1', cfg.r1], ['R2', cfg.r2]];
+        for (let i = 0; i < slots.length; i++) {
+          const key = slots[i][0];
+          const sc = slots[i][1];
+          const wrapEl = document.getElementById('pwWrap' + key);
+          const imgEl = document.getElementById('pwImg' + key);
+          const capEl = document.getElementById('pwCap' + key);
+          const accEl = document.getElementById('pwAcc' + key);
+          if (wrapEl && sc.wrap) wrapEl.className = 'pw-img-wrap ' + sc.wrap;
+          if (imgEl && sc.src) {
+            if (imgEl.getAttribute('src') !== sc.src) imgEl.setAttribute('src', sc.src);
+            imgEl.style.objectPosition = sc.pos || 'center 20%';
+            preloadedSrcs.add(sc.src);
+          }
+          if (capEl) capEl.textContent = sc.cap || '';
+          if (accEl) accEl.textContent = sc.acc || '⚡';
+        }
+        const stampEl = document.getElementById('pwStampR2');
+        if (stampEl) stampEl.textContent = cfg.r2.stamp || 'PSB-04';
+        const connL = document.getElementById('pwConnL');
+        if (connL) connL.textContent = cfg.connL;
+        const connR = document.getElementById('pwConnR');
+        if (connR) connR.textContent = cfg.connR;
+        const spL = document.getElementById('pwSpineLeft');
+        if (spL && cfg.spineL) {
+          spL.innerHTML = '<span>' + esc(cfg.spineL[0]) + '</span><span class="pw-dot">★</span><span>' + esc(cfg.spineL[1]) + '</span><span class="pw-dot">·</span><span>' + esc(cfg.spineL[2]) + '</span>';
+        }
+        const spR = document.getElementById('pwSpineRight');
+        if (spR && cfg.spineR) {
+          spR.innerHTML = '<span>' + esc(cfg.spineR[0]) + '</span><span class="pw-dot">★</span><span>' + esc(cfg.spineR[1]) + '</span><span class="pw-dot">·</span><span>' + esc(cfg.spineR[2]) + '</span>';
+        }
+        window.__csmWingsAppliedView = viewName;
+        window.__csmWingsAppliedDate = cacheKey;
+      }
+
+      function warmPredecodeOtherTabs() {
+        if (window.innerWidth < 1320) return;
+        const map = getDailyMap();
+        const urls = [];
+        ['dashboard', 'review', 'vocab', 'sync'].forEach(function (vk) {
+          const c = map[vk];
+          if (!c) return;
+          ['l1', 'l2', 'r1', 'r2'].forEach(function (sk) {
+            if (c[sk] && c[sk].src && !preloadedSrcs.has(c[sk].src)) {
+              preloadedSrcs.add(c[sk].src);
+              urls.push(c[sk].src);
+            }
+          });
+        });
+        urls.forEach(function (u) {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = u;
+          if (im.decode) im.decode().catch(function () {});
+        });
+      }
+
+      // Detect initial view (supports ?view=review|vocab|sync or #hash deep links)
+      let startView = 'dashboard';
+      try {
+        const sp = new URLSearchParams(location.search);
+        const v = sp.get('view') || (location.hash ? location.hash.replace('#', '') : '');
+        if (v === 'review' || v === 'vocab' || v === 'sync') startView = v;
+      } catch (e) {}
+
+      // Apply today's exact daily posters synchronously BEFORE First Paint!
+      applyViewSync(startView);
+
+      window.CSM_WING_VIEW_FRAMES = VIEW_FRAMES;
+      window.CSM_WING_MASTER_POOL = MASTER_POOL;
+      window.getCsmWingDateKey = getDateKey;
+      window.buildDailyCsmWingsMap = buildMap;
+      window.getDailyCsmWingsByView = getDailyMap;
+      window.__applyDailyCsmWingsSync = applyViewSync;
+      window.__warmPredecodeDailyWings = warmPredecodeOtherTabs;
+
+      // Quietly pre-decode remaining 12 daily posters after first paint so tab switching is 0ms instant
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(warmPredecodeOtherTabs, { timeout: 1200 });
+      } else {
+        setTimeout(warmPredecodeOtherTabs, 400);
+      }
+    })();
+  </script>
+
+  <div class="app-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-title-wrap">
+        <h1 class="masthead-title">Dylan松阳</h1>
+        <div class="csm-masthead-dossier csm-only" aria-hidden="true">
+          <span class="csm-dossier-code">PSB-04 // 公安対魔特異4課</span>
+          <span class="csm-stamp">公安省 認可</span>
+          <span class="csm-barcode"></span>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <div class="masthead-row-top">
+          <button type="button" class="csm-ripcord-btn" id="csmRipcordBtn" data-click="pullCsmRipcord()" title="Giật dây nổ máy cưa — bật/tắt chế độ Overdrive kèm hiệu ứng manga &amp; âm thanh (Shift + O)">
+            <svg class="csm-ripcord-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="10"/><polygon points="12,10 20,21 4,21"/></svg>
+            <span id="csmRipcordLabel">GIẬT DÂY · REV</span>
+          </button>
+          <button type="button" class="v24-bridge-btn" id="v24DiemDanhBridgeBtn" data-click="openDiemDanhBridge(event)" title="Mở web Điểm Danh PSB-04 — Giữ Shift + Bấm để đổi link">記 Điểm Danh</button>
+          <button type="button" class="sync-pill" id="syncStatusPill" data-click="switchView('sync')">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncPillText">Lưu cục bộ (Riêng tư)</span>
+          </button>
+        </div>
+        <div class="masthead-row-bottom">
+          <div class="csm-v11-toolbar" aria-label="Điều khiển hiệu ứng Manga">
+            <button type="button" class="csm-mini-btn is-active" id="csmFxModeBtn" data-click="cycleCsmFxMode()" title="Đổi mức hiệu ứng: Sạch / Manga / Overdrive">
+              <span id="csmFxModeLabel">⚡ MANGA</span>
+            </button>
+            <button type="button" class="csm-mini-btn" id="csmHanziFontBtn" data-click="cycleHanziFontStyle()" title="Đổi font chữ Hán: Hiện đại (Sans) · Khải thư (WenKai/Kaiti) · Tống thể (Serif)">
+              <span id="csmHanziFontLabel">字 HIỆN ĐẠI</span>
+            </button>
+            <button type="button" class="csm-mini-btn" id="csmNoirBtn" aria-pressed="false" data-click="toggleCsmNoirMode()" title="Bật/tắt chế độ Mực Manga Trắng-Đen nguyên bản">
+              <span>墨 NOIR</span>
+            </button>
+            <button type="button" class="csm-mini-btn" id="csmSfxAudioBtn" data-click="toggleCsmAudio()" title="Bật/tắt âm thanh hiệu ứng Manga &amp; tiếng cưa">
+              <span id="csmSfxAudioLabel">🔊</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="csm-ticker-bar csm-only" aria-hidden="true">
+      <div class="csm-ticker-track">
+        <span>PUBLIC SAFETY SPECIAL DIVISION 4</span><span class="tk-sep">//</span>
+        <span class="tk-jp">公安対魔特異4課</span><span class="tk-sep">//</span>
+        <span class="tk-acid">POCHITA ENGINE ONLINE</span><span class="tk-sep">//</span>
+        <span class="tk-jp">チェンソーマン</span><span class="tk-sep">//</span>
+        <span>DEVIL HUNTER HANZI ARCHIVE</span><span class="tk-sep">//</span>
+        <span class="tk-orange">CONTRACT ACTIVE · 100D KING</span><span class="tk-sep">//</span>
+        <span>PUBLIC SAFETY SPECIAL DIVISION 4</span><span class="tk-sep">//</span>
+        <span class="tk-jp">公安対魔特異4課</span><span class="tk-sep">//</span>
+        <span class="tk-acid">POCHITA ENGINE ONLINE</span><span class="tk-sep">//</span>
+        <span class="tk-jp">チェンソーマン</span><span class="tk-sep">//</span>
+        <span>DEVIL HUNTER HANZI ARCHIVE</span><span class="tk-sep">//</span>
+        <span class="tk-orange">CONTRACT ACTIVE · 100D KING</span><span class="tk-sep">//</span>
+      </div>
+    </div>
+    <div class="csm-hazard-bar csm-only" aria-hidden="true"></div>
+
+    <!-- Crisp Chainsaw Man Squad Editorial Banner (Lossless 1800x440 PNG — Zero Video Decode Lag) -->
+    <div class="masthead-zine-banner" aria-hidden="true">
+      <img
+        class="mzb-squad-img"
+        src="./assets/banner-squad.png"
+        alt="Chainsaw Man Squad Banner"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+
+    <!-- DESKTOP EDITORIAL NAVIGATION -->
+    <nav class="nav-bar" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-view="dashboard" data-click="switchView('dashboard')">
+        <span class="nav-num">01.</span> Tổng quan
+      </button>
+      <button class="nav-btn" data-view="review" data-click="switchView('review')">
+        <span class="nav-num">02.</span> Ôn tập <span class="nav-badge" id="navDueBadge">0</span>
+      </button>
+      <button class="nav-btn" data-view="vocab" data-click="switchView('vocab')">
+        <span class="nav-num">03.</span> Kho từ vựng <span class="nav-badge" id="navTotalBadge">0</span>
+      </button>
+      <button class="nav-btn" data-view="sync" data-click="switchView('sync')">
+        <span class="nav-num">04.</span> Excel &amp; Đồng bộ
+      </button>
+    </nav>
+
+    <!-- ==================== VIEW 01: DASHBOARD ==================== -->
+    <section class="view active" id="view-dashboard">
+      <!-- Dashboard Deck / Topic Selector Bar -->
+      <div class="dashboard-deck-bar" id="dashboardDeckBar">
+        <div class="ddb-top-row">
+          <div class="ddb-select-group">
+            <label for="dashboardDeckSelect" class="ddb-label">📚 Bộ từ muốn học:</label>
+            <select id="dashboardDeckSelect" class="select-ctrl ddb-select" data-change="onDashboardDeckChange(this.value)">
+              <option value="all">Tất cả bộ từ</option>
+            </select>
+          </div>
+          <div class="ddb-quick-actions">
+            <button type="button" class="v24-reminder-pill" id="v24ReminderQuickBtn" data-click="openStudyReminderModal()" title="Cài lịch nhắc học hằng ngày (.ics / Google Calendar / Thông báo)">🔔 Nhắc học</button>
+            <button type="button" class="btn-podcast-launch" data-click="openPodcastMode()" title="Nghe thụ động Podcast cho bộ từ đang chọn">
+              <span>🎧</span>
+              <span>Podcast bộ này</span>
+            </button>
+          </div>
+        </div>
+        <div class="ddb-chips" id="dashboardDeckChips"></div>
+      </div>
+
+      <div class="poster-grid">
+        <!-- Left Editorial Column -->
+        <div class="poster-col">
+          <div class="editorial-block clickable" data-click="openCategoryModal('new')" role="button" tabindex="0">
+            <div class="editorial-num">01</div>
+            <div>
+              <div class="editorial-head-row">
+                <div class="editorial-title">Từ mới chưa học</div>
+                <span class="editorial-tag etag-unlearned">Chưa thuộc</span>
+              </div>
+              <div class="editorial-desc">Các thẻ bạn vừa thêm vào kho cá nhân, sẵn sàng bước vào chu kỳ lặp lại ngắt quãng đầu tiên.</div>
+              <div class="editorial-stat-row">
+                <div class="editorial-stat-val" id="statNew">0</div>
+                <span class="editorial-view-link">Xem danh sách →</span>
+              </div>
+              <div class="word-preview-chips" id="previewNew"></div>
+            </div>
+          </div>
+
+          <div class="editorial-block clickable" data-click="openCategoryModal('learning')" role="button" tabindex="0">
+            <div class="editorial-num">02</div>
+            <div>
+              <div class="editorial-head-row">
+                <div class="editorial-title">Đang trong chu kỳ ôn</div>
+                <span class="editorial-tag etag-learning">Đang củng cố</span>
+              </div>
+              <div class="editorial-desc">Những từ đã bắt đầu ghi nhớ nhưng khoảng cách lặp lại còn dưới 21 ngày, cần củng cố đều đặn.</div>
+              <div class="editorial-stat-row">
+                <div class="editorial-stat-val" id="statLearning">0</div>
+                <span class="editorial-view-link">Xem danh sách →</span>
+              </div>
+              <div class="word-preview-chips" id="previewLearning"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Hero Goal Ticket -->
+        <div class="centerpiece" id="centerpieceCard">
+          <div style="width:100%;">
+            <div class="cp-art-frame">
+              <img decoding="async" src="./assets/hero-nana.webp" alt="NANA Manga Panel" />
+              <div class="cp-art-tag">BLACK STONES · SRS</div>
+              <div class="cp-art-stamp">漢字</div>
+            </div>
+            <div class="centerpiece-seal">漢字</div>
+            <div class="cp-header-row">
+              <div class="centerpiece-label" style="margin:0;">Mục tiêu hôm nay</div>
+              <span class="cp-issue-code" id="cpDateStamp">TODAY</span>
+            </div>
+
+            <div class="cp-ring-wrap csm-ring-upgraded" id="cpRingWrap">
+              <svg class="cp-ring-svg" viewBox="0 0 148 148" aria-hidden="true">
+                <defs>
+                  <linearGradient id="csmRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF5A1F"/>
+                    <stop offset="55%" stop-color="#FF2A4B"/>
+                    <stop offset="100%" stop-color="#FFD60A"/>
+                  </linearGradient>
+                </defs>
+                <!-- Mechanical chainsaw teeth outer ring -->
+                <circle class="cp-ring-teeth" cx="74" cy="74" r="66"></circle>
+                <circle class="cp-ring-track" cx="74" cy="74" r="56"></circle>
+                <circle class="cp-ring-fill" id="cpRingFill" cx="74" cy="74" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+              </svg>
+              <!-- Mascot runner / sleeper / ledge-sitter -->
+              <div class="cp-mascot-orbit" id="cpMascotOrbit">
+                <div class="cp-mascot-carrier" id="cpMascotCarrier" role="button" tabindex="0" data-click="cycleCsmMascotPreview(event)" data-keydown-click="1" title="Nhân vật Chainsaw Man ngẫu nhiên theo ngày · Bấm để xem thử Pochita / Denji">
+                  <img decoding="async" class="cp-mascot-img" id="cpMascotImg" src="./assets/csm-pochita-run.png" alt="Chainsaw Man Mascot" />
+                  <div class="cp-mascot-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="cp-mascot-zzz" aria-hidden="true"><span>Z</span><span>z</span><span>z</span></div>
+                </div>
+              </div>
+              <div class="cp-ring-center">
+                <div class="centerpiece-count" id="statDueBig">0</div>
+                <div class="cp-ring-kicker" id="cpRingKicker">CÒN LẠI</div>
+              </div>
+            </div>
+
+            <div class="cp-status-title" id="statDueSub">Thẻ cần ôn tập ngay</div>
+            <div class="cp-today-pills" id="statTodayMiniRow" style="display:none !important;"></div>
+            <div class="centerpiece-deck-note" id="statDeckDueNote"></div>
+            <button type="button" class="goal-adjust-btn" data-click="openGoalModal()" title="Nhấn để điều chỉnh số từ mục tiêu mỗi ngày">
+              <span class="makima-eye-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 24" width="24" height="16">
+                  <defs>
+                    <radialGradient id="makimaIrisGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF2A6"/>
+                      <stop offset="48%" stop-color="#FFB800"/>
+                      <stop offset="85%" stop-color="#FF5A1F"/>
+                      <stop offset="100%" stop-color="#5A1A00"/>
+                    </radialGradient>
+                    <clipPath id="makimaEyeClip">
+                      <path d="M2,12 Q18,1 34,12 Q18,23 2,12 Z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M2,12 Q18,1 34,12 Q18,23 2,12 Z" fill="#161110" stroke="#111114" stroke-width="1.6"/>
+                  <g clip-path="url(#makimaEyeClip)" class="makima-eye-gaze">
+                    <circle cx="18" cy="12" r="8.6" fill="url(#makimaIrisGrad)" stroke="#3D1704" stroke-width="0.9"/>
+                    <circle class="makima-ring-outer" cx="18" cy="12" r="6.5" fill="none" stroke="#D91E18" stroke-width="1.15"/>
+                    <circle class="makima-ring-inner" cx="18" cy="12" r="4.1" fill="none" stroke="#E11D25" stroke-width="1.05"/>
+                    <circle class="makima-pupil" cx="18" cy="12" r="1.9" fill="#E11D25"/>
+                    <circle cx="15.4" cy="9.5" r="0.85" fill="#FFFFFF" opacity="0.82"/>
+                  </g>
+                  <path d="M2,12 Q18,1 34,12 Q18,23 2,12 Z" fill="none" stroke="#FF8A3D" stroke-width="1.2" opacity="0.9"/>
+                </svg>
+              </span>
+              <span id="goalBtnLabel">Mục tiêu: 20 từ/ngày</span>
+              <span style="opacity:0.85;">✎</span>
+            </button>
+          </div>
+
+          <div class="mastery-summary-bar" data-click="openCategoryModal('applied')" style="cursor:pointer;" title="Xanh lá: Vận dụng (05) · Xanh dương: Thành thạo (03) · Đỏ: Đang ôn (02)">
+            <div class="msb-labels" style="flex-wrap:wrap; gap:4px;">
+              <span>Vận dụng: <strong id="msbApplied">0</strong></span>
+              <span class="msb-pct-pill" id="msbPctLabel">0%</span>
+              <span>Thành thạo: <strong id="msbMastered">0</strong></span>
+              <span>Chưa thuộc: <strong id="msbUnmastered">0</strong></span>
+            </div>
+            <div class="msb-track">
+              <div class="msb-seg-applied" id="msbSegApplied" style="width:0%"></div>
+              <div class="msb-seg-mastered" id="msbSegMastered" style="width:0%"></div>
+              <div class="msb-seg-learning" id="msbSegLearning" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="streak-ribbon">
+            <span>🔥</span>
+            <span id="statStreakText">Chuỗi 0 ngày liên tiếp</span>
+          </div>
+
+          <div class="cp-odo-strip" id="cpOdoStrip">🏎 ODO 0 km · Hôm nay +0 km</div>
+
+          <button class="btn btn-gold" id="dashStartReviewBtn" data-click="startReviewFromDashboard()">
+            Bắt đầu ôn tập ngay →
+          </button>
+        </div>
+
+        <!-- Right Editorial Column -->
+        <div class="poster-col">
+          <div class="editorial-block clickable" data-click="openCategoryModal('mastered')" role="button" tabindex="0">
+            <div class="editorial-num">03</div>
+            <div>
+              <div class="editorial-head-row">
+                <div class="editorial-title">Từ đã thành thạo</div>
+                <span class="editorial-tag etag-mastered">Thành thạo</span>
+              </div>
+              <div class="editorial-desc">Ôn ≥ 21 ngày · Đạt 3 lần Gõ Việt để lên 05.</div>
+              <div class="editorial-stat-row">
+                <div class="editorial-stat-val" id="statMastered">0</div>
+                <div class="applied-block-actions">
+                  <span class="editorial-view-link">Xem →</span>
+                </div>
+              </div>
+              <div class="word-preview-chips" id="previewMastered"></div>
+            </div>
+          </div>
+
+          <div class="editorial-block clickable" data-click="openCategoryModal('reviewed_today')" role="button" tabindex="0">
+            <div class="editorial-num">04</div>
+            <div>
+              <div class="editorial-head-row">
+                <div class="editorial-title">Đã ôn hôm nay</div>
+                <span class="editorial-tag etag-today">Trong ngày</span>
+              </div>
+              <div class="editorial-desc">Tổng số lượt kiểm tra gõ chữ Hán &amp; gõ tiếng Việt bạn hoàn thành trong ngày. Độ chính xác: <strong id="statAccuracy">0%</strong>.</div>
+              <div class="editorial-stat-row">
+                <div class="editorial-stat-val" id="statReviewedToday">0</div>
+                <span class="editorial-view-link">Xem các từ →</span>
+              </div>
+              <div class="word-preview-chips" id="previewToday"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 05: Applied / Fluent 2-Way Mastery Card -->
+      <div class="applied-hero-wrap">
+        <div class="editorial-block clickable applied-block" data-click="openCategoryModal('applied')" role="button" tabindex="0">
+          <div class="editorial-num" style="color:#15803d;">05</div>
+          <div>
+            <div class="editorial-head-row">
+              <div class="editorial-title">Từ đã có thể vận dụng được</div>
+              <span class="editorial-tag etag-applied">✓ Vận dụng</span>
+            </div>
+            <div class="editorial-desc">Ôn ≥ 21 ngày + Đạt 3/3 Gõ Việt.</div>
+            <div class="editorial-stat-row">
+              <div class="editorial-stat-val" id="statApplied" style="color:#15803d;">0</div>
+              <div class="applied-block-actions">
+                <button type="button" class="btn-vi-verify-quick" id="btnVerifyMoreFrom05" data-stop-click="startMasteredViTest()">✍️ Kiểm tra từ 03 lên 05</button>
+                <span class="editorial-view-link">Xem danh sách →</span>
+              </div>
+            </div>
+            <div class="word-preview-chips" id="previewApplied"></div>
+          </div>
+        </div>
+
+        <!-- 7 Cảnh giới Tu Tiên (Theo số từ 05 · Vận dụng được, chuẩn 1.500 từ) -->
+        <div class="realm-banner-card" id="cultivationRealmCard" style="--realm-accent:#FF5A1F;">
+          <svg class="realm-bg-seal" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="2.2" stroke-dasharray="10 6"/>
+            <polygon points="60,8 68,26 86,18 82,38 102,40 88,54 106,68 86,74 96,92 76,88 74,108 60,94 46,108 44,88 24,92 34,74 14,68 32,54 18,40 38,38 34,18 52,26" stroke="currentColor" stroke-width="1.4" fill="none"/>
+            <circle cx="60" cy="60" r="24" stroke="currentColor" stroke-width="1.8"/>
+            <polygon points="60,44 74,70 46,70" stroke="currentColor" stroke-width="2" fill="none"/>
+          </svg>
+          <div class="realm-qi-particles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="csm-stage-fx" aria-hidden="true">
+            <i class="fx-a"></i><i class="fx-b"></i><i class="fx-c"></i><i class="fx-d"></i><i class="fx-e"></i><i class="fx-f"></i>
+          </div>
+          <div class="realm-top-row">
+            <div class="realm-title-group">
+              <span class="realm-lv-pill" id="realmLvPill">LV.1</span>
+              <span class="realm-name-main" id="realmNameMain">Khế Ước Pochita</span>
+              <span class="realm-name-zh" id="realmNameZh">ポチタの契約</span>
+            </div>
+            <span class="realm-next-note" id="realmNextNote">0 / 50 từ → Trị An 4</span><button type="button" class="csm-cutscene-btn" id="btnPreviewCutscene" data-click="previewCurrentArcCutscene()" title="Xem toàn màn hình Cutscene chuyển Arc kiểu Jump Comics">🎬 CUTSCENE</button>
+          </div>
+          <div class="realm-progress-wrap">
+            <div class="realm-progress-track">
+              <div class="realm-progress-fill" id="realmProgressFill" style="width:0%"></div>
+            </div>
+            <span class="realm-pct-badge" id="realmPctBadge">0%</span>
+          </div>
+          <div class="realm-steps-row" id="realmStepsRow"></div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <div class="cutout-card">
+          <div class="card-header">
+            <h2 class="card-title">Lịch sử ôn tập</h2>
+            <div class="segmented">
+              <button class="active" id="btnChartDay" data-click="setChartMode('day')">7 ngày</button>
+              <button id="btnChartWeek" data-click="setChartMode('week')">4 tuần</button>
+            </div>
+          </div>
+          <div class="chart-box" id="activityChartWrap">
+            <canvas id="activityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="cutout-card">
+          <div class="card-header">
+            <h2 class="card-title">Phân bổ kho từ</h2>
+            <span style="font-size:0.84rem; font-weight:600; color:var(--crimson-soft);" id="totalWordsNote">Tổng: 0 từ</span>
+          </div>
+          <div class="chart-box" id="distChartWrap">
+            <canvas id="distChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- N8: Memory Retention, Reaction Speed Distribution & Realm ETA Card -->
+      <div class="cutout-card memory-insight-card" id="memoryInsightCard">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="card-title">Bản đồ Trí nhớ &amp; Phản xạ</h2>
+            <div style="font-size:0.8rem; color:var(--crimson-soft);">Tỉ lệ giữ trí nhớ thật, phân bổ tốc độ nhớ từ và dự báo ngày đột phá Cảnh giới tiếp theo</div>
+          </div>
+          <span class="forecast-pill" id="miRetentionTag">30 ngày gần nhất</span>
+        </div>
+        <div class="mi-grid">
+          <div class="mi-panel">
+            <div class="mi-panel-label">🧠 Tỉ lệ giữ trí nhớ thật</div>
+            <div class="mi-big-num" id="miRetentionVal">—%</div>
+            <div class="mi-sub" id="miRetentionSub">Chưa có dữ liệu ôn tập gần đây.</div>
+          </div>
+          <div class="mi-panel">
+            <div class="mi-panel-label">⚡ Phân bổ tốc độ phản xạ</div>
+            <div class="mi-reflex-bar" id="miReflexBar">
+              <div class="mi-rb-seg mi-rb-instinct" id="miSegInstinct" style="width:25%"></div>
+              <div class="mi-rb-seg mi-rb-fast" id="miSegFast" style="width:25%"></div>
+              <div class="mi-rb-seg mi-rb-steady" id="miSegSteady" style="width:25%"></div>
+              <div class="mi-rb-seg mi-rb-slow" id="miSegSlow" style="width:25%"></div>
+            </div>
+            <div class="mi-reflex-legend" id="miReflexLegend">
+              <div class="mi-rl-item"><span><i class="mi-dot mi-rb-instinct"></i>Bản năng (&lt;4.5s)</span><strong id="miCntInstinct">0</strong></div>
+              <div class="mi-rl-item"><span><i class="mi-dot mi-rb-fast"></i>Nhanh (4.5–8.5s)</span><strong id="miCntFast">0</strong></div>
+              <div class="mi-rl-item"><span><i class="mi-dot mi-rb-steady"></i>Ổn (8.5–13s)</span><strong id="miCntSteady">0</strong></div>
+              <div class="mi-rl-item"><span><i class="mi-dot mi-rb-slow"></i>Chậm (&gt;13s)</span><strong id="miCntSlow">0</strong></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="mi-sub" id="miReflexAvgTxt">TB: —</span>
+              <button type="button" class="btn btn-outline btn-xs" id="btnPracticeSlowCards" style="display:none;" data-click="startSlowReflexPractice()">⚡ Luyện từ chậm</button>
+            </div>
+          </div>
+          <div class="mi-panel">
+            <div class="mi-panel-label">🚀 Dự báo đột phá Cảnh giới</div>
+            <div class="mi-big-num" id="miRealmEtaDays" style="font-size:1.55rem;">Đang tính...</div>
+            <div class="mi-realm-eta" id="miRealmNextBadge">Mục tiêu kế tiếp</div>
+            <div class="mi-sub" id="miRealmPaceSub">Học đều mỗi ngày để hệ thống dự báo chính xác ngày lên cấp.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7/14-Day Review Forecast Card -->
+      <div class="cutout-card forecast-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="forecastCardTitle">Dự báo ôn tập 7 ngày tới</h2>
+            <div style="font-size:0.8rem; color:var(--crimson-soft);">Nhấn vào cột biểu đồ hoặc chọn từng ngày bên dưới để xem cụ thể những từ nào sắp đến hạn ôn</div>
+          </div>
+          <div class="forecast-meta">
+            <div class="segmented" role="group" aria-label="Khoảng dự báo">
+              <button type="button" class="active" id="btnForecast7" data-click="setForecastWindowDays(7)">7 ngày</button>
+              <button type="button" id="btnForecast14" data-click="setForecastWindowDays(14)">14 ngày</button>
+            </div>
+            <button type="button" class="btn-rebalance" id="btnOpenRebalance" data-click="openRebalanceModal()" title="Tự động san đều các ngày quá tải / nợ ôn mà vẫn giữ nguyên tiến độ SRS">⚖ Dàn đều lịch ôn</button>
+            <span class="forecast-pill" id="forecastTotalPill">Tổng 7 ngày: 0 thẻ</span>
+            <span id="forecastPeakNote">Cao điểm: —</span>
+            <button type="button" class="forecast-advice-pill" id="forecastAdvicePill" style="display:none;" data-click="openGoalModal()"></button>
+          </div>
+        </div>
+        <div class="chart-box" id="forecastChartWrap" style="height:220px;">
+          <canvas id="forecastChart"></canvas>
+        </div>
+
+        <div class="forecast-detail-section" id="forecastDetailSection">
+          <div class="forecast-day-tabs" id="forecastDayTabs"></div>
+          <div class="forecast-detail-head" id="forecastDetailHead"></div>
+          <div class="forecast-words-box" id="forecastWordsBox"></div>
+        </div>
+      </div>
+
+      <!-- Topic Mastery Progress Card (21 Standard Topics) -->
+      <div class="cutout-card topic-mastery-card" id="topicMasteryCard">
+        <div class="card-header" id="topicMasteryHeader" style="margin-bottom:4px;">
+          <div>
+            <h2 class="card-title">Tiến độ làm chủ theo chủ đề</h2>
+            <div style="font-size:0.8rem; color:var(--crimson-soft);">Chạm vào một chủ đề để lọc nhanh Trang chủ hoặc bấm <strong>Ôn</strong> để học riêng bộ đó</div>
+          </div>
+          <div class="forecast-meta">
+            <span class="forecast-pill" id="topicMasterySummaryPill">0 chủ đề đang có từ</span>
+            <button type="button" class="btn-widget-collapse" id="btnTopicMasteryToggle" data-click="toggleTopicMasteryCollapse()" aria-expanded="true" aria-controls="topicMasteryDrawer">
+              ▴ Thu gọn
+            </button>
+          </div>
+        </div>
+        <div id="topicMasteryCompactStrip" class="widget-compact-strip" style="margin-top:8px;">
+          <div class="wcs-left">
+            <span class="wcs-live-dot neutral-dot" aria-hidden="true"></span>
+            <span id="topicMasteryCompactText">0 chủ đề đang có từ.</span>
+          </div>
+          <div class="wcs-actions">
+            <button type="button" class="btn btn-primary btn-xs" data-click="toggleTopicMasteryCollapse(false)">▾ Mở danh sách</button>
+          </div>
+        </div>
+        <div class="widget-collapse-drawer" id="topicMasteryDrawer">
+          <div class="topic-mastery-grid" id="topicMasteryGrid"></div>
+        </div>
+      </div>
+
+      <!-- NANA Punk-Manga Zine Visual Strip (Visible in NANA Theme) -->
+      <div class="nana-zine-strip" aria-label="NANA Zine Art Panels">
+        <div class="nz-panel">
+          <img decoding="async" src="./assets/strip-01.webp" alt="Black Stones Live Stage Manga Panel" loading="lazy" />
+          <div class="nz-caption"><span>01</span>BLACK STONES · LIVE</div>
+        </div>
+        <div class="nz-panel">
+          <img decoding="async" src="./assets/strip-02.webp" alt="Room 707 Tokyo Night Window Manga Panel" loading="lazy" />
+          <div class="nz-caption"><span>02</span>ROOM 707 · TOKYO NIGHT</div>
+        </div>
+        <div class="nz-panel">
+          <img decoding="async" src="./assets/strip-03.webp" alt="NANA Guitar &amp; Black Rose Manga Panel" loading="lazy" />
+          <div class="nz-caption"><span>03</span>ROSE &amp; VINYL · 漢字</div>
+        </div>
+      </div>
+
+      <!-- 365-Day Study Heatmap Card -->
+      <div class="cutout-card heatmap-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Bản đồ nhiệt lịch sử học 365 ngày</h2>
+            <div style="font-size:0.8rem; color:var(--crimson-soft);">Mỗi ô tương ứng 1 ngày — chạm hoặc di chuột vào từng ô để xem chi tiết lượt ôn</div>
+          </div>
+          <div class="forecast-meta">
+            <span class="forecast-pill" id="hmTotalPill">365 ngày: 0 lượt</span>
+            <span class="forecast-pill" id="hmActiveDaysPill">0 ngày có học</span>
+            <span id="hmBestStreakNote">Kỷ lục: 0 ngày</span>
+          </div>
+        </div>
+
+        <div class="heatmap-scroll" id="heatmapScrollWrap">
+          <div class="heatmap-inner">
+            <div class="heatmap-months">
+              <div></div>
+              <div class="heatmap-months-track" id="heatmapMonthsTrack"></div>
+            </div>
+            <div class="heatmap-body">
+              <div class="heatmap-weekdays">
+                <span>T2</span>
+                <span></span>
+                <span>T4</span>
+                <span></span>
+                <span>T6</span>
+                <span></span>
+                <span>CN</span>
+              </div>
+              <div class="heatmap-grid" id="heatmapGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="heatmap-footer">
+          <div class="hm-readout" id="heatmapReadout">Chạm vào một ô ngày bất kỳ để xem số lượt ôn tập.</div>
+          <div class="hm-legend">
+            <span>Ít</span>
+            <span class="hm-legend-box hm-l0" title="0 lượt"></span>
+            <span class="hm-legend-box hm-l1" title="1–5 lượt"></span>
+            <span class="hm-legend-box hm-l2" title="6–15 lượt"></span>
+            <span class="hm-legend-box hm-l3" title="16–30 lượt"></span>
+            <span class="hm-legend-box hm-l4" title="Trên 30 lượt"></span>
+            <span>Nhiều</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 02: REVIEW (2 MODES: GÕ HÁN & GÕ VIỆT + SRS + TTS) ==================== -->
+    <section class="view" id="view-review">
+      <div class="review-wrap">
+        <div class="review-topbar">
+          <div class="review-topbar-row1">
+            <div class="queue-pills">
+              <span class="q-pill due">Cần ôn: <strong id="qDueCount">0</strong></span>
+              <span class="q-pill new">Thẻ mới: <strong id="qNewCount">0</strong></span>
+              <span class="q-pill waiting" id="qWaitingPill" style="display:none;">⏳ Đang chờ: <strong id="qWaitingCount">0</strong> (<span id="qWaitingNext">--:--</span>)</span>
+              <span class="q-pill">Hoàn thành phiên: <strong id="qDoneCount">0</strong></span>
+              <button type="button" class="q-pill q-pill-btn" data-click="openGoalModal()" title="Chỉnh giới hạn thẻ mới, thẻ ôn cũ &amp; ngưỡng san tải mỗi ngày">
+                Mục tiêu: <strong id="qGoalProgress">Mới 0/20</strong> ✎
+              </button>
+              <span class="q-pill fsrs-pill" id="qFsrsPill" style="display:none;" data-click="openGoalModal()" title="Đang dùng thuật toán FSRS 4.5 — nhấn để cấu hình">🧠 FSRS 90%</span>
+              <span class="q-pill" id="customQueueBadge" style="display:none; background:var(--crimson); color:var(--cutout-white);"></span>
+              <button type="button" class="free-practice-pill" id="freePracticeModePill" style="display:none;" data-click="toggleFreePracticeReschedule()" title="Nhấn để chuyển giữa Luyện tự do không đổi lịch SRS và Có cập nhật lịch SRS">🛡 Giữ nguyên lịch SRS</button>
+            </div>
+            <div class="review-util-pills">
+              <button type="button" class="btn-undo" id="btnUndoReview" style="display:none;" data-click="undoLastRating()" title="Hoàn tác đánh giá vừa rồi (Ctrl + Z)">
+                ↩ Hoàn tác
+              </button>
+              <button type="button" class="q-pill q-pill-btn rt-util-btn" id="btnSessionDossier" style="display:none;" data-click="openSessionDossierModal()" title="Xem Hồ sơ Tổng kết phiên hiện tại">📋 Tổng kết</button>
+              <button type="button" class="q-pill q-pill-btn rt-util-btn" id="btnZenFocusToggle" data-click="toggleReviewZenFocus()" title="Bật/tắt chế độ Tập trung gọn màn hình (Phím Z)">🎯 Tập trung</button>
+              <button type="button" class="q-pill q-pill-btn rt-util-btn" data-click="openKbdShortcutsModal()" title="Bảng phím tắt chiến đấu bàn phím 100% (Phím ?)">⌨ Phím tắt (?)</button>
+            </div>
+          </div>
+          <div class="review-launch-group">
+            <button type="button" class="btn-boss-launch" id="btnBossRushLaunch" data-click="startBossRushRaid()" title="Chế độ Săn Quỷ (Boss Rush): gom các thẻ hay quên / thẻ cứng đầu thành trận đánh Boss Chainsaw Man (Phím B)">
+              <span>⚔️</span>
+              <span id="bossRushLaunchLabel">Săn Quỷ</span>
+            </button>
+            <button type="button" class="btn-confusable-launch" id="btnConfusableDrillLaunch" style="display:none;" data-click="startConfusablePairsDrill()" title="Luyện phân biệt các cặp từ bạn từng gõ nhầm sang nhau">
+              <span>🎯</span>
+              <span id="confusableDrillLabel">Cặp nhầm (0)</span>
+            </button>
+            <button type="button" class="btn-podcast-launch" data-click="openPodcastMode()" title="Mở chế độ Nghe thụ động như Podcast (Audio Loop / Shadowing, hẹn giờ tắt &amp; điều khiển tai nghe)">
+              <span>🎧</span>
+              <span>Podcast (Shadowing)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Porsche 911 Garage Bar (4 Models + Squad Race) -->
+        <div class="porsche-garage-deck" id="porscheGarageDeck" aria-label="Chọn xe Porsche chạy màn hình và thanh tiến độ">
+
+          <button type="button" class="porsche-btn" data-car="lizard" data-click="launchPorsche('lizard', this)" title="Phóng Porsche 911 GT3 RS Lizard Green (Nürburgring 525cv) drift khắp màn hình &amp; gắn lên thanh tiến độ">
+            <img decoding="async" class="porsche-btn-img" src="./assets/porsche-lizard.webp" alt="Porsche 911 GT3 RS Lizard Green" />
+            <div class="porsche-btn-top">
+              <span class="porsche-led"></span>
+              <span class="porsche-active-pill">ON BAR</span>
+            </div>
+            <div class="porsche-btn-meta">
+              <span class="porsche-btn-name">GT3 RS · Lizard</span>
+              <span class="porsche-btn-sub">Nürburgring 525cv</span>
+            </div>
+          </button>
+
+          <button type="button" class="porsche-btn is-active" data-car="red" data-click="launchPorsche('red', this)" title="Phóng Porsche 911 GT3 Crimson Red khắp màn hình &amp; gắn lên thanh tiến độ">
+            <img decoding="async" class="porsche-btn-img" src="./assets/porsche-red.webp" alt="Porsche 911 GT3 Crimson Red" />
+            <div class="porsche-btn-top">
+              <span class="porsche-led"></span>
+              <span class="porsche-active-pill">ON BAR</span>
+            </div>
+            <div class="porsche-btn-meta">
+              <span class="porsche-btn-name">911 GT3 · Red</span>
+              <span class="porsche-btn-sub">Crimson Track</span>
+            </div>
+          </button>
+
+          <button type="button" class="porsche-btn" data-car="sakura" data-click="launchPorsche('sakura', this)" title="Phóng Porsche 911 GT3 RS Sakura White khắp màn hình &amp; gắn lên thanh tiến độ">
+            <img decoding="async" class="porsche-btn-img" src="./assets/porsche-sakura.webp" alt="Porsche 911 GT3 RS Sakura White" />
+            <div class="porsche-btn-top">
+              <span class="porsche-led"></span>
+              <span class="porsche-active-pill">ON BAR</span>
+            </div>
+            <div class="porsche-btn-meta">
+              <span class="porsche-btn-name">GT3 RS · Sakura</span>
+              <span class="porsche-btn-sub">Pearl Blossom</span>
+            </div>
+          </button>
+
+          <button type="button" class="porsche-btn" data-car="noir" data-click="launchPorsche('noir', this)" title="Phóng Porsche 911 GT3 RS Noir Red khắp màn hình &amp; gắn lên thanh tiến độ">
+            <img decoding="async" class="porsche-btn-img" src="./assets/porsche-noir.webp" alt="Porsche 911 GT3 RS Noir Red" />
+            <div class="porsche-btn-top">
+              <span class="porsche-led"></span>
+              <span class="porsche-active-pill">ON BAR</span>
+            </div>
+            <div class="porsche-btn-meta">
+              <span class="porsche-btn-name">GT3 RS · Noir</span>
+              <span class="porsche-btn-sub">Black &amp; Red</span>
+            </div>
+          </button>
+
+          <button type="button" class="porsche-squad-btn" data-click="launchPorscheSquad()" title="Phóng cả 4 siêu xe Porsche drift cùng lúc khắp màn hình!">
+            <span class="psb-ico">🏁</span>
+            <span>ALL 4</span>
+          </button>
+        </div>
+
+        <!-- Porsche 911 GT3 RS Telemetry Odometer & Milestone Badges -->
+        <div class="porsche-telemetry-bar" id="porscheTelemetryBar">
+          <div class="pt-odo-group">
+            <span class="pt-odo-tag">🏎 ODO</span>
+            <span class="pt-odo-digits" id="porscheOdoKm">000,000</span>
+            <span class="pt-odo-tag">KM</span>
+            <span class="pt-odo-today" id="porscheTodayKm">+0 km hôm nay</span>
+          </div>
+          <div class="pt-badges-group">
+            <span class="pt-realm-badge" id="reviewRealmBadge" title="Cảnh giới Tu Tiên theo số từ vận dụng (Cấp 05)">LV.1 · Luyện Khí (0/50)</span>
+            <span class="pt-freeze-pill" id="ptFreezePill" title="Mỗi 7 ngày học tích lũy nhận 1 vé chống mất chuỗi (tự động bảo vệ chuỗi khi lỡ nghỉ)">🛡 Vé: 4</span>
+            <span class="pt-badge" id="ptBadge7" title="Đạt chuỗi 7 ngày học liên tiếp">7D · DRIFT</span>
+            <span class="pt-badge" id="ptBadge30" title="Đạt chuỗi 30 ngày học liên tiếp">30D · TOKYO</span>
+            <span class="pt-badge" id="ptBadge45" title="Đạt chuỗi 45 ngày học liên tiếp">45D · SHIBUYA</span>
+            <span class="pt-badge" id="ptBadge70" title="Đạt chuỗi 70 ngày học liên tiếp">70D · WANGAN</span>
+          </div>
+          <div class="pt-king-row">
+            <div class="pt-king-banner" id="ptBadge100" title="Thành tích đẳng cấp tuyệt đối: đạt chuỗi 100 ngày học liên tiếp">
+              <div class="pt-king-left">
+                <span class="pt-king-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 17h14v2H5v-2zm0-2L3 7l5.5 3.5L12 4l3.5 6.5L21 7l-2 8H5z"/></svg>
+                </span>
+                <div class="pt-king-titles">
+                  <span class="pt-king-main">100D · WANGAN KING</span>
+                  <span class="pt-king-sub" id="ptKingSub">Thành tích đẳng cấp tuyệt đối · Chinh phục 100 ngày bất bại</span>
+                </div>
+              </div>
+              <div class="pt-king-right">
+                <div class="pt-king-bar"><div class="pt-king-bar-fill" id="ptKingBarFill" style="width:0%"></div></div>
+                <span class="pt-king-stat" id="ptKingStat">0 / 100 ngày</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Modes + Tag Filter + TTS Speed Toolbar -->
+        <div class="review-controls-card">
+          <div class="mode-switcher" role="tablist" aria-label="Chế độ ôn tập">
+            <button type="button" class="mode-btn active" data-mode="typing" data-click="setReviewMode('typing')">
+              <span class="mode-btn-title">1. Gõ chữ Hán</span>
+              <span class="mode-btn-sub">Nghĩa → Hán tự</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="vi_typing" data-click="setReviewMode('vi_typing')">
+              <span class="mode-btn-title">2. Gõ tiếng Việt</span>
+              <span class="mode-btn-sub">Hán tự → Nghĩa Việt</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="dictation" data-click="setReviewMode('dictation')">
+              <span class="mode-btn-title">3. Nghe → Gõ Hán</span>
+              <span class="mode-btn-sub">Nghe phát âm → Gõ Hán</span>
+            </button>
+          </div>
+
+          <div class="review-subbar">
+            <div class="review-subbar-group">
+              <label for="reviewTagFilter" style="font-size:0.8rem; font-weight:700; color:var(--crimson); text-transform:uppercase;">Chủ đề:</label>
+              <select class="select-ctrl" id="reviewTagFilter" style="padding:5px 10px; font-size:0.84rem;" data-change="onReviewTagFilterChange()">
+                <option value="all">Tất cả chủ đề</option>
+              </select>
+            </div>
+
+            <div class="review-subbar-group">
+              <div id="ttsSpeedControlWrap" style="display:inline-flex; align-items:center; gap:6px;">
+                <span style="font-size:0.78rem; font-weight:700; color:var(--crimson);">Tốc độ đọc:</span>
+                <div class="speed-toggle" role="group" aria-label="Tốc độ đọc tiếng Trung">
+                  <button type="button" id="btnRate08" data-rate="0.8" data-click="setTtsRate(0.8)">0.8x</button>
+                  <button type="button" id="btnRate10" data-rate="1.0" class="active" data-click="setTtsRate(1.0)">1.0x</button>
+                  <button type="button" id="btnRate12" data-rate="1.2" data-click="setTtsRate(1.2)">1.2x</button>
+                  <button type="button" id="btnRate14" data-rate="1.4" data-click="setTtsRate(1.4)">1.4x</button>
+                </div>
+              </div>
+              <label id="hintToggleWrap" style="font-size:0.82rem; font-weight:600; color:var(--crimson); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="toggleHintCheck" checked data-change="toggleExampleHintInPlace()" />
+                Gợi ý ví dụ
+              </label>
+              <button type="button" id="viAiConfigWrap" class="btn-vi-ai-cfg" style="display:none;" data-click="openViAiModal()" title="Cài đặt chấm nghĩa gần đúng &amp; đồng nghĩa tiếng Việt (Mức 2)">
+                <span id="viAiCfgLabel">🌐 Đồng nghĩa Online</span> ⚙
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cutout-card flashcard" id="reviewCardContainer">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 03: VOCABULARY MANAGER ==================== -->
+    <section class="view" id="view-vocab">
+      <div class="cutout-card" id="vocabMainCard">
+        <div class="card-header" id="vocabCardHeader">
+          <h2 class="card-title">03. Kho từ vựng cá nhân</h2>
+          <div class="widget-header-right" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-outline btn-sm" data-click="openExcelImportFromVocab()">Nhập Excel</button>
+            <button type="button" class="btn-widget-collapse" id="btnVocabCollapseToggle" data-click="toggleVocabPanelCollapse()" aria-expanded="true" aria-controls="vocabCollapseDrawer">
+              ▴ Thu gọn
+            </button>
+          </div>
+        </div>
+
+        <div id="vocabCompactStrip" class="widget-compact-strip">
+          <div class="wcs-left">
+            <span class="wcs-live-dot neutral-dot" aria-hidden="true"></span>
+            <span id="vocabCompactSummaryText">Kho hiện có 0 từ · Bấm Mở rộng để xem, tìm kiếm và quản lý danh sách từ vựng.</span>
+          </div>
+          <div class="wcs-actions">
+            <button type="button" class="btn btn-primary btn-xs" data-click="toggleVocabPanelCollapse(false)">▾ Mở rộng</button>
+          </div>
+        </div>
+
+        <div class="widget-collapse-drawer" id="vocabCollapseDrawer">
+        <div class="toolbar">
+          <div class="search-group">
+            <input type="text" class="input-ctrl search-input" id="vocabSearch" placeholder="Tìm chữ Hán, Pinyin, nghĩa tiếng Việt hoặc ví dụ..." data-input="onVocabSearchInput()" />
+            <select class="select-ctrl" id="vocabFilter" data-change="onVocabFilterChanged()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unmastered">Chưa thuộc (01 Mới + 02 Đang ôn)</option>
+              <option value="new">01. Từ mới chưa học (Chưa thuộc)</option>
+              <option value="learning">02. Đang trong chu kỳ ôn</option>
+              <option value="mastered">03. Từ đã thành thạo</option>
+              <option value="applied">05. Từ đã vận dụng được</option>
+              <option value="reviewed_today">04. Đã ôn hôm nay</option>
+              <option value="due">Đến hạn ôn hôm nay</option>
+              <option value="leech">🩸 Thẻ hay quên (≥ 3 lần)</option>
+              <option value="suspended">⏸ Thẻ đã tạm ẩn</option>
+            </select>
+            <select class="select-ctrl" id="vocabTagFilter" data-change="onVocabFilterChanged()">
+              <option value="all">Tất cả chủ đề</option>
+            </select>
+            <select class="select-ctrl" id="vocabSort" data-change="onVocabSortChanged()" aria-label="Sắp xếp danh sách từ">
+              <option value="newest">Sắp xếp: Mới thêm</option>
+              <option value="due_soon">Sắp xếp: Sắp đến hạn ôn</option>
+              <option value="most_lapses">Sắp xếp: Hay quên nhất</option>
+              <option value="slowest_reflex">Sắp xếp: Phản xạ chậm nhất</option>
+              <option value="longest_iv">Sắp xếp: Chu kỳ dài nhất</option>
+              <option value="pinyin_az">Sắp xếp: Pinyin A → Z</option>
+            </select>
+          </div>
+          <div style="font-size:0.84rem; font-weight:600; color:var(--crimson-soft);" id="vocabCountLabel">0 từ</div>
+        </div>
+
+        <!-- N7: Smart Quick Filters & Batch Example Auto-Fill -->
+        <div class="vocab-smart-bar" id="vocabSmartBar">
+          <div class="vocab-smart-chips" id="vocabSmartChips">
+            <button type="button" class="vsc-chip active" data-smart="none" data-click="setVocabSmartFilter('none')">Tất cả</button>
+            <button type="button" class="vsc-chip" data-smart="leech" data-click="setVocabSmartFilter('leech')">🩸 Hay quên <span id="vscCntLeech">0</span></button>
+            <button type="button" class="vsc-chip" data-smart="confusable" data-click="setVocabSmartFilter('confusable')">🎯 Cặp dễ nhầm <span id="vscCntConfusable">0</span></button>
+            <button type="button" class="vsc-chip" data-smart="slow" data-click="setVocabSmartFilter('slow')">🐢 Phản xạ chậm <span id="vscCntSlow">0</span></button>
+            <button type="button" class="vsc-chip" data-smart="no_note" data-click="setVocabSmartFilter('no_note')">📝 Thiếu ghi chú <span id="vscCntNoNote">0</span></button>
+            <button type="button" class="vsc-chip" data-smart="missing_ex_info" data-click="setVocabSmartFilter('missing_ex_info')">🔤 Thiếu Pinyin/nghĩa ví dụ <span id="vscCntMissingEx">0</span></button>
+          </div>
+          <div class="v27-vocab-batch-actions"><button type="button" class="btn btn-primary btn-xs" id="btnBatchFillExamples" data-click="runBatchAutoFillExamples()" title="Tự động dịch &amp; điền Pinyin + nghĩa tiếng Việt cho các câu ví dụ còn trống">
+            ✨ Tự điền ví dụ thiếu (<span id="vscBatchFillCount">0</span>)
+          </button><button type="button" class="btn btn-outline btn-xs" id="btnBatchFillNotes" data-click="runBatchAutoFillMissingNotes()" title="Tự động điền ghi chú chiết tự &amp; liên kết từ cùng chữ cho tất cả từ thiếu ghi chú">📝 Điền ghi chú (<span id="vscBatchNoteCount">0</span>)</button></div>
+        </div>
+        <div class="v27-note-banner" id="v27MissingNoteBanner"><span>📝 Có <strong id="v27MissingNoteBannerCnt">0</strong> từ chưa có ghi chú / chiết tự.</span><button type="button" class="btn btn-primary btn-xs" data-click="runBatchAutoFillMissingNotes()">✨ Tự động điền toàn bộ ghi chú ngay</button></div>
+        <div class="vocab-batch-progress" id="vocabBatchProgress">
+          <span id="vocabBatchProgressText">✨ Đang tự động điền Pinyin &amp; nghĩa câu ví dụ...</span>
+          <button type="button" class="btn btn-outline btn-xs" style="background:#26262e; color:#fff; border-color:#666;" data-click="cancelBatchAutoFillExamples()">⏹ Dừng</button>
+        </div>
+
+        <div class="bulk-action-bar" id="vocabBulkBar" role="region" aria-label="Thao tác hàng loạt">
+          <div class="bulk-bar-left">
+            <span class="bulk-bar-count" id="vocabBulkCount">0 từ</span>
+            <span>đang được chọn <span style="opacity:0.78; font-size:0.78rem;">(giữ Shift để chọn nhanh theo khoảng)</span></span>
+          </div>
+          <div class="bulk-bar-actions">
+            <button type="button" class="btn btn-bulk-accent btn-xs" id="btnBulkPractice" data-click="practiceSelectedVocabCards()">▶ Ôn ngay</button>
+            <button type="button" class="btn btn-bulk-ghost btn-xs" id="btnBulkTopic" data-click="openBulkTopicModal()">🏷 Đổi chủ đề</button>
+            <button type="button" class="btn btn-bulk-ghost btn-xs" id="btnBulkMaster" data-click="bulkMarkSelectedMastered()">✓ Đã thuộc</button>
+            <button type="button" class="btn btn-bulk-ghost btn-xs" id="btnSelectAllFiltered" data-click="selectAllFilteredVocab()">Chọn toàn bộ đang lọc</button>
+            <button type="button" class="btn btn-bulk-ghost btn-xs" data-click="clearVocabSelection()">Bỏ chọn</button>
+            <button type="button" class="btn btn-bulk-delete btn-sm" id="btnBulkDelete" data-click="bulkDeleteSelectedCards()">🗑 Xóa đã chọn</button>
+          </div>
+        </div>
+
+        <div class="vocab-table-wrap">
+          <table class="vocab-table vocab-main-table" id="vocabMainTable">
+            <colgroup>
+              <col style="width: 36px;" />
+              <col style="width: 14%;" />
+              <col style="width: 12%;" />
+              <col style="width: 16%;" />
+              <col />
+              <col style="width: 15%;" />
+              <col style="width: 14%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="col-chk">
+                  <input type="checkbox" id="vocabSelectAllPage" class="vocab-chk" data-change="toggleSelectAllVocabPage(this.checked)" title="Chọn / bỏ chọn tất cả từ trên trang này" aria-label="Chọn tất cả từ trên trang này" />
+                </th>
+                <th>Tiếng Trung</th>
+                <th>Pinyin</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Câu ví dụ</th>
+                <th>Trạng thái &amp; SRS</th>
+                <th style="text-align:right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar" id="vocabPaginationBar" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 04: EXCEL & CLOUD SYNC ==================== -->
+    <section class="view" id="view-sync">
+      <div class="two-col-grid">
+        <!-- Left: Excel Import / Backup / Share -->
+        <div class="cutout-card" id="excelMainCard">
+          <div class="card-header" id="excelCardHeader">
+            <h2 class="card-title">Nhập / Xuất Excel &amp; Chia sẻ</h2>
+            <div class="widget-header-right">
+              <span class="forecast-pill" id="excelCardSummaryPill">Kho: 0 từ</span>
+              <button type="button" class="btn-widget-collapse" id="btnExcelCollapseToggle" data-click="toggleExcelPanelCollapse()" aria-expanded="true" aria-controls="excelCollapseDrawer">
+                ▴ Thu gọn
+              </button>
+            </div>
+          </div>
+
+          <div id="excelCompactStrip" class="widget-compact-strip">
+            <div class="wcs-left">
+              <span class="wcs-live-dot neutral-dot" aria-hidden="true"></span>
+              <span id="excelCompactSummaryText">Kho hiện có 0 từ · Nhập/Xuất .xlsx, .csv &amp; Sao lưu tiến độ .json.</span>
+            </div>
+            <div class="wcs-actions">
+              <button type="button" class="btn btn-outline btn-xs" data-click="exportVocabExcel()">⬆ Xuất .xlsx</button>
+              <button type="button" class="btn btn-outline btn-xs" data-click="exportJsonBackup()">⬇ Sao lưu .json</button>
+              <button type="button" class="btn btn-primary btn-xs" data-click="toggleExcelPanelCollapse(false)">▾ Mở rộng</button>
+            </div>
+          </div>
+
+          <div class="widget-collapse-drawer" id="excelCollapseDrawer">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <button class="btn btn-outline btn-sm" data-click="downloadExcelTemplate()">⬇ Tải file Excel mẫu (.xlsx)</button>
+              <button class="btn btn-outline btn-sm" data-click="exportVocabExcel()">⬆ Xuất kho từ (.xlsx)</button>
+            </div>
+
+            <!-- 2-Tab Import Switcher: Paste from WPS/Excel vs Upload File -->
+            <div class="import-mode-tabs" role="tablist" aria-label="Chọn cách nhập từ vựng">
+              <button type="button" class="import-tab-btn active" id="btnImportTabPaste" role="tab" aria-selected="true" data-click="switchImportTab('paste')">
+                📋 Dán từ WPS / Excel
+              </button>
+              <button type="button" class="import-tab-btn" id="btnImportTabFile" role="tab" aria-selected="false" data-click="switchImportTab('file')">
+                📂 Tải file .xlsx / .csv
+              </button>
+            </div>
+
+            <div id="importPanelPaste" class="import-tab-panel active">
+              <div class="wps-paste-box" id="wpsPasteBox">
+                <textarea
+                  id="wpsPasteInput"
+                  class="wps-paste-textarea"
+                  rows="5"
+                  placeholder="Nhấn vào đây rồi bấm Ctrl + V để dán các dòng vừa copy từ WPS / Excel&#10;(Tự nhận diện bảng 5 cột, 7 cột hoặc 8 cột có STT · Giữ nguyên các ô xuống dòng)"
+                  onpaste="handleWpsPasteEvent(event)"
+                ></textarea>
+                <div class="wps-paste-toolbar">
+                  <span class="wps-paste-hint" id="wpsPasteHint">⚡ Tự động nhận diện &amp; mở bảng Xem trước ngay khi bấm Ctrl + V</span>
+                  <div class="wps-paste-actions">
+                    <button type="button" class="btn btn-outline btn-xs" data-click="parseWpsPasteManual()">🔍 Nhận diện</button>
+                    <button type="button" class="btn btn-outline btn-xs" data-click="clearWpsPasteBox()">✕ Xóa</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="importPanelFile" class="import-tab-panel" style="display:none;">
+              <div class="dropzone" id="excelDropzone" data-trigger-file="excelFileInput">
+                <div class="dropzone-title">Chọn hoặc kéo thả file .xlsx / .csv</div>
+                <div style="font-size:0.84rem; color:var(--crimson-soft);">Tự động nhận diện dòng tiêu đề và xem trước trước khi lưu</div>
+                <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" data-change="handleExcelFile(this.files[0])" />
+              </div>
+            </div>
+
+            <div id="excelPreviewArea" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="color:var(--crimson); font-size:0.9rem;" id="excelPreviewCount">0 dòng hợp lệ</strong>
+                <label style="font-size:0.82rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" id="skipDuplicatesCheck" checked />
+                  Bỏ qua chữ Hán đã tồn tại
+                </label>
+              </div>
+              <div class="batch-tag-box">
+                <label for="excelBatchTag" style="font-size:0.8rem; font-weight:700; color:var(--crimson); white-space:nowrap;">Chủ đề mặc định (nếu ô trống):</label>
+                <input type="text" class="input-ctrl" id="excelBatchTag" list="tagDatalist" placeholder='Để trống = Tự động phân loại vào 21 chủ đề chuẩn (hoặc bấm chọn cố định bên dưới)' style="flex:1; min-width:180px; padding:6px 10px; font-size:0.84rem;" data-input-multi="syncExcelBatchTopicChips(); renderExcelPreviewTable()" />
+                <div class="topic-chip-picker" id="excelTopicChipPicker"></div>
+              </div>
+              <div class="preview-table-wrap">
+                <table class="vocab-table" style="min-width:560px; font-size:0.82rem;">
+                  <thead>
+                    <tr><th>Tiếng Trung</th><th>Pinyin</th><th>Tiếng Việt</th><th>Câu ví dụ</th><th>Pinyin &amp; Nghĩa ví dụ</th><th>Chủ đề</th><th>Ghi chú</th></tr>
+                  </thead>
+                  <tbody id="excelPreviewBody"></tbody>
+                </table>
+              </div>
+              <div style="display:flex; gap:8px; justify-content:flex-end;">
+                <button class="btn btn-outline btn-sm" data-click="clearExcelPreview()">Hủy</button>
+                <button class="btn btn-primary btn-sm" data-click="confirmExcelImport()">Xác nhận nhập vào kho</button>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1.5px solid rgba(109,19,19,0.14); margin:20px 0;" />
+
+            <h3 style="font-family:var(--font-display); color:var(--crimson); font-size:1.1rem; text-transform:uppercase; margin-bottom:8px;">Sao lưu trọn bộ (Kèm tiến độ SRS)</h3>
+            <p style="font-size:0.84rem; margin-bottom:12px;">Dùng khi bạn mở file HTML này ngoại tuyến trên máy tính/điện thoại và muốn chuyển toàn bộ từ vựng + lịch sử ôn tập sang thiết bị khác.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-outline btn-sm" data-click="exportJsonBackup()">⬇ Tải bản sao lưu (.json)</button>
+              <button class="btn btn-outline btn-sm" data-trigger-file="jsonBackupInput">⬆ Khôi phục từ (.json)</button>
+              <input type="file" id="jsonBackupInput" accept=".json" style="display:none;" data-change="importJsonBackup(this.files[0])" />
+              <button class="btn btn-danger btn-sm" data-click="resetAllLocalData()">Xóa toàn bộ dữ liệu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Multi-Device Firebase Sync -->
+        <div class="cutout-card" id="cloudMainCard">
+          <div class="card-header" id="cloudCardHeader">
+            <h2 class="card-title">Đồng bộ đám mây (Firebase)</h2>
+            <div class="widget-header-right">
+              <span class="forecast-pill" id="cloudCardStatusPill">Lưu cục bộ</span>
+              <button type="button" class="btn-widget-collapse" id="btnCloudCollapseToggle" data-click="toggleCloudPanelCollapse()" aria-expanded="true" aria-controls="cloudCollapseDrawer">
+                ▴ Thu gọn
+              </button>
+            </div>
+          </div>
+
+          <div id="cloudCompactStrip" class="widget-compact-strip">
+            <div class="wcs-left">
+              <span class="wcs-live-dot local-dot" id="cloudCompactDot" aria-hidden="true"></span>
+              <span id="cloudCompactSummaryText">Đang lưu cục bộ trên trình duyệt · Mở rộng để đăng nhập Cloud.</span>
+            </div>
+            <div class="wcs-actions">
+              <button type="button" class="btn btn-outline btn-xs" id="btnCloudCompactSyncNow" style="display:none;" data-click="forceCloudSync()">🔄 Đồng bộ ngay</button>
+              <button type="button" class="btn btn-primary btn-xs" data-click="toggleCloudPanelCollapse(false)">▾ Mở rộng</button>
+            </div>
+          </div>
+
+          <div class="widget-collapse-drawer" id="cloudCollapseDrawer">
+            <div class="helper-box" id="protocolWarningBox">
+              <strong>Đồng bộ đám mây đã được cấu hình sẵn:</strong> Đăng nhập bằng Email hoặc Google để tự động lưu và đồng bộ kho từ vựng giữa điện thoại và máy tính.
+            </div>
+
+            <!-- Account Box when connected -->
+            <div id="firebaseAuthArea" style="display:none;">
+              <div id="userLoggedOutBox">
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="input-ctrl" id="authEmail" placeholder="email@example.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mật khẩu</label>
+                  <input type="password" class="input-ctrl" id="authPassword" placeholder="Tối thiểu 6 ký tự" />
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                  <button class="btn btn-primary btn-sm" data-click="firebaseEmailLogin()">Đăng nhập</button>
+                  <button class="btn btn-outline btn-sm" data-click="firebaseEmailRegister()">Tạo tài khoản</button>
+                  <button class="btn btn-outline btn-sm" data-click="firebaseGoogleLogin()">Đăng nhập Google</button>
+                </div>
+              </div>
+
+              <div id="userLoggedInBox" style="display:none; padding:14px; background:rgba(53,94,59,0.1); border:1.5px solid rgba(53,94,59,0.3); border-radius:8px; margin-bottom:14px;">
+                <div style="font-weight:700; color:var(--olive); margin-bottom:4px;">✓ Đang đồng bộ thời gian thực (Chia lô 500 từ/gói)</div>
+                <div style="font-size:0.86rem; margin-bottom:10px;">Tài khoản: <strong id="loggedInEmail"></strong></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" data-click="forceCloudSync()">Đồng bộ ngay</button>
+                  <button class="btn btn-danger btn-sm" data-click="firebaseLogout()">Đăng xuất</button>
+                </div>
+                <div class="storage-meter-box" id="cloudStorageMeter">Đang tính dung lượng kho từ...</div>
+                <div class="rules-alert-box" id="firestoreRulesAlert">
+                  <div style="margin-bottom:6px;"><strong>⚠ Cần cập nhật 1 dòng Firestore Rules để mở khóa lưu 5.000–20.000+ từ:</strong> Hiện tại quy tắc bảo mật Firebase của bạn chưa mở quyền sub-collection <code>card_batches</code> (tạm thời hệ thống vẫn lưu bình thường ở chế độ cũ).</div>
+                  <button type="button" class="btn btn-primary btn-xs" data-click="copyRecommendedFirestoreRules()">📋 Sao chép Firestore Rules chuẩn</button>
+                </div>
+                <div id="guestDataNoticeBox" style="display:none; margin-top:12px; padding-top:10px; border-top:1px dashed rgba(53,94,59,0.32); font-size:0.81rem; color:var(--ink-body);">
+                  <div style="margin-bottom:8px;">Trình duyệt này đang cất riêng <strong id="guestDataCountLabel">0</strong> từ ở chế độ Khách (không tự gộp để tránh lẫn giữa các tài khoản).</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-xs" data-click="importGuestDataIntoAccount()">Chuyển vào tài khoản này</button>
+                    <button type="button" class="btn btn-danger btn-xs" data-click="clearGuestStorageData()">Xóa dữ liệu Khách</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Firebase Config Setup -->
+            <details id="firebaseConfigDetails">
+              <summary style="cursor:pointer; font-weight:700; color:var(--crimson); font-size:0.9rem; margin-bottom:10px;">
+                ⚙ Cấu hình Firebase riêng (đã tích hợp sẵn dự án rat-tiec)
+              </summary>
+              <div class="helper-box" style="margin-top:8px;">
+                Dự án Firebase <code>rat-tiec</code> đã được gắn sẵn làm mặc định. Bạn chỉ cần chỉnh sửa ô bên dưới nếu muốn đổi sang dự án Firebase khác.
+              </div>
+              <div class="form-group">
+                <label class="form-label">Firebase Config (JSON)</label>
+                <textarea class="textarea-ctrl" id="firebaseConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" data-click="saveFirebaseConfig()">Lưu &amp; Kết nối Firebase</button>
+                <button class="btn btn-outline btn-sm" data-click="clearFirebaseConfig()">Khôi phục cấu hình mặc định</button>
+                <button class="btn btn-outline btn-sm" data-click="copyRecommendedFirestoreRules()">📋 Sao chép Firestore Rules (5.000+ từ)</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone Lock Screen Widget Card (Scriptable Integration) -->
+      <div class="cutout-card widget-card" id="widgetMainCard">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Widget màn hình khóa iPhone (Scriptable)</h2>
+            <div style="font-size:0.8rem; color:var(--crimson-soft);">Hiển thị 3 dòng Chữ Hán · Pinyin · Nghĩa tiếng Việt ngay dưới đồng hồ màn hình khóa iOS và tự xoay vòng từ đang ôn</div>
+          </div>
+          <div class="widget-header-right">
+            <span class="forecast-pill" id="widgetStatusPill">Chưa bật</span>
+            <button type="button" class="btn-widget-collapse" id="btnWidgetCollapseToggle" style="display:none;" data-click="toggleWidgetPanelCollapse()" aria-expanded="false" aria-controls="widgetCollapseDrawer">
+              ▾ Mở cài đặt
+            </button>
+          </div>
+        </div>
+
+        <div id="widgetCompactStrip" class="widget-compact-strip">
+          <div class="wcs-left">
+            <span class="wcs-live-dot" aria-hidden="true"></span>
+            <span id="widgetCompactSummaryText">Widget đang hoạt động ngầm và tự đồng bộ theo tiến độ SRS của bạn.</span>
+          </div>
+          <div class="wcs-actions">
+            <button type="button" class="btn btn-outline btn-xs" data-click="syncWidgetNowManual()">🔄 Đồng bộ ngay</button>
+            <button type="button" class="btn btn-primary btn-xs" data-click="toggleWidgetPanelCollapse(false)">▾ Mở cài đặt</button>
+          </div>
+        </div>
+
+        <div id="widgetLoggedOutNotice" class="helper-box" style="margin-bottom:0;">
+          <strong>Cần đăng nhập Cloud:</strong> Hãy đăng nhập tài khoản Email hoặc Google ở khung <strong>Đồng bộ đám mây (Firebase)</strong> phía trên để tạo mã liên kết riêng cho màn hình khóa iPhone của bạn.
+        </div>
+
+        <div class="widget-collapse-drawer" id="widgetCollapseDrawer">
+          <div id="widgetLoggedInArea" style="display:none; padding-top:4px;">
+            <div class="widget-grid">
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="widgetTagSelect">Bộ từ / Chủ đề hiển thị trên màn hình khóa</label>
+                  <select class="select-ctrl" id="widgetTagSelect" style="width:100%;" data-change="onWidgetFilterChange()">
+                    <option value="all">Tất cả bộ từ</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="widgetFilterSelect">Nhóm trạng thái ưu tiên</label>
+                  <select class="select-ctrl" id="widgetFilterSelect" style="width:100%;" data-change="onWidgetFilterChange()">
+                    <option value="learning_due">Đang ôn + Đến hạn hôm nay (Khuyên dùng)</option>
+                    <option value="learning">Chỉ từ đang trong chu kỳ ôn (Mục 02)</option>
+                    <option value="due">Chỉ từ đến hạn ôn hôm nay</option>
+                    <option value="leech">Chỉ thẻ hay quên (≥ 3 lần)</option>
+                    <option value="unmastered">Tất cả từ chưa thuộc (Mới + Đang ôn)</option>
+                    <option value="all">Toàn bộ từ trong bộ đã chọn</option>
+                  </select>
+                </div>
+
+                <div id="widgetDisabledBox">
+                  <p style="font-size:0.85rem; margin-bottom:12px;">
+                    Bật tính năng này để tạo <strong>Mã Widget bí mật</strong> chỉ đọc danh sách 3 cột (Chữ Hán, Pinyin, Nghĩa) mà không cần lưu mật khẩu tài khoản trong iPhone.
+                  </p>
+                  <button type="button" class="btn btn-primary btn-sm" data-click="enableLockScreenWidget()">✨ Bật &amp; Tạo mã Widget iPhone</button>
+                </div>
+
+                <div id="widgetEnabledBox" style="display:none;">
+                  <label class="form-label" for="widgetTokenInput">Mã liên kết Widget của riêng bạn</label>
+                  <div class="widget-token-row">
+                    <input type="text" id="widgetTokenInput" class="input-ctrl widget-token-input" readonly data-select-on-click="1" />
+                    <button type="button" class="btn btn-outline btn-sm" data-click="copyWidgetToken()">📋 Sao chép mã</button>
+                  </div>
+
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-click="copyReadyScriptableCode()">📱 Sao chép sẵn code dán vào Scriptable</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-click="syncWidgetNowManual()">🔄 Cập nhật danh sách ngay</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-click="rotateWidgetToken()">🔑 Đổi mã mới</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-click="disableLockScreenWidget()">Tắt Widget</button>
+                  </div>
+
+                  <div class="widget-status-line" id="widgetSyncInfo"></div>
+                </div>
+              </div>
+
+              <!-- Live Lock Screen Preview -->
+              <div>
+                <div class="lockscreen-mockup" aria-label="Xem trước Widget màn hình khóa iPhone">
+                  <div class="ls-date">Xem trước màn hình khóa iOS</div>
+                  <div class="ls-clock">21:35</div>
+                  <div class="ls-widget-slot">
+                    <div class="ls-rect-widget">
+                      <div class="ls-w-hanzi" id="lsPreviewHanzi">经验</div>
+                      <div class="ls-w-pinyin" id="lsPreviewPinyin">jīngyàn</div>
+                      <div class="ls-w-meaning" id="lsPreviewMeaning">Kinh nghiệm</div>
+                    </div>
+                    <div class="ls-circle-dots" aria-hidden="true">
+                      <div class="ls-circle-dot">☀</div>
+                      <div class="ls-circle-dot">✦</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="font-size:0.75rem; color:var(--crimson-soft); margin-top:7px; text-align:center;">
+                  Chạm vào ô từ trên màn hình khóa sẽ mở thẳng vào tab <strong>02. Ôn tập</strong>.
+                </div>
+                <div style="margin-top:10px; display:flex; flex-direction:column; gap:7px;">
+                  <button type="button" class="btn-podcast-launch" data-click="openPodcastMode()" style="width:100%; justify-content:center; padding:8px 14px;">
+                    <span>🎧</span>
+                    <span>Mở Nghe thụ động Podcast (Audio Loop / Shadowing)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="mobile-nav-btn active" data-view="dashboard" data-click="switchView('dashboard')">
+      <span class="m-num">01</span>
+      <span>Tổng quan</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="review" data-click="switchView('review')">
+      <span class="m-num">02</span>
+      <span>Ôn tập (<span id="mDueBadge">0</span>)</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="vocab" data-click="switchView('vocab')">
+      <span class="m-num">03</span>
+      <span>Kho từ</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="sync" data-click="switchView('sync')">
+      <span class="m-num">04</span>
+      <span>Excel/Sync</span>
+    </button>
+  </nav>
+
+  <!-- CATEGORY WORD BREAKDOWN MODAL -->
+  <div class="modal-backdrop" id="categoryModal" data-backdrop-close="closeCategoryModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title" id="catModalTitle">Phân loại từ vựng</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);" id="catModalSub"></div>
+        </div>
+        <button class="close-btn" data-click="closeCategoryModal()" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="cat-tabs" id="catModalTabs">
+        <button class="cat-tab" data-cat="new" data-click="switchCategoryModal('new')">01. Chưa học (<span id="ctNew">0</span>)</button>
+        <button class="cat-tab" data-cat="learning" data-click="switchCategoryModal('learning')">02. Đang ôn (<span id="ctLearning">0</span>)</button>
+        <button class="cat-tab" data-cat="mastered" data-click="switchCategoryModal('mastered')">03. Thành thạo (<span id="ctMastered">0</span>)</button>
+        <button class="cat-tab" data-cat="applied" data-click="switchCategoryModal('applied')">05. Vận dụng (<span id="ctApplied">0</span>)</button>
+        <button class="cat-tab" data-cat="reviewed_today" data-click="switchCategoryModal('reviewed_today')">04. Đã ôn hôm nay (<span id="ctToday">0</span>)</button>
+        <button class="cat-tab" data-cat="unmastered" data-click="switchCategoryModal('unmastered')">Chưa thuộc (<span id="ctUnmastered">0</span>)</button>
+        <button class="cat-tab" data-cat="leech" data-click="switchCategoryModal('leech')">🩸 Hay quên (<span id="ctLeech">0</span>)</button>
+        <button class="cat-tab" data-cat="suspended" data-click="switchCategoryModal('suspended')">⏸ Tạm ẩn (<span id="ctSuspended">0</span>)</button>
+      </div>
+
+      <div class="cat-toolbar">
+        <input type="text" class="input-ctrl" id="catModalSearch" placeholder="Tìm nhanh trong nhóm này..." style="flex:1; min-width:190px; padding:8px 12px;" data-input="onCatModalSearchInput()" />
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnShuffleCategory" data-click="shuffleCategoryModalList()" title="Đảo ngẫu nhiên thứ tự các từ trong danh sách này">🔀 Ngẫu nhiên</button>
+          <button class="btn btn-primary btn-sm" id="btnPracticeCategory" data-click="practiceCurrentCategory()">Ôn nhóm này</button>
+          <button class="btn btn-outline btn-sm" data-click="openCategoryInVocabTab()">Xem trong Kho từ</button>
+        </div>
+      </div>
+
+      <div class="cat-word-list" id="catWordList"></div>
+    </div>
+  </div>
+
+  <!-- DAILY GOAL SETTINGS MODAL (SEPARATE NEW & REVIEW LIMITS) -->
+  <div class="modal-backdrop" id="goalModal" data-backdrop-close="closeGoalModal">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Giới hạn học mỗi ngày (Chuẩn Anki)</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);">Tách riêng thẻ mới và thẻ ôn cũ để không bao giờ bị dồn nợ ôn tập</div>
+        </div>
+        <button class="close-btn" data-click="closeGoalModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="goalForm" data-submit="saveDailyGoalFromModal(event)">
+        <div class="form-group">
+          <label class="form-label">1. Số thẻ MỚI học mỗi ngày (mặc định: 20)</label>
+          <div class="goal-presets" id="newGoalPresets" style="margin-bottom:8px;">
+            <button type="button" class="goal-preset-btn" data-val="5" data-click="selectNewGoalPreset(5)">5 mới</button>
+            <button type="button" class="goal-preset-btn" data-val="10" data-click="selectNewGoalPreset(10)">10 mới</button>
+            <button type="button" class="goal-preset-btn" data-val="15" data-click="selectNewGoalPreset(15)">15 mới</button>
+            <button type="button" class="goal-preset-btn" data-val="20" data-click="selectNewGoalPreset(20)">20 mới</button>
+            <button type="button" class="goal-preset-btn" data-val="30" data-click="selectNewGoalPreset(30)">30 mới</button>
+            <button type="button" class="goal-preset-btn" data-val="0" data-click="selectNewGoalPreset(0)">Tất cả</button>
+          </div>
+          <input type="number" class="input-ctrl" id="inNewLimit" min="0" max="9999" step="1" required placeholder="20" data-input="syncGoalPresetHighlight()" />
+        </div>
+
+        <hr class="goal-divider" />
+
+        <div class="form-group">
+          <label class="form-label">2. Số thẻ ÔN CŨ tối đa mỗi ngày (0 = Không giới hạn · Khuyên dùng)</label>
+          <div class="goal-presets" id="reviewGoalPresets" style="margin-bottom:8px;">
+            <button type="button" class="goal-preset-btn" data-val="0" data-click="selectReviewGoalPreset(0)">Không giới hạn</button>
+            <button type="button" class="goal-preset-btn" data-val="50" data-click="selectReviewGoalPreset(50)">50 thẻ</button>
+            <button type="button" class="goal-preset-btn" data-val="100" data-click="selectReviewGoalPreset(100)">100 thẻ</button>
+            <button type="button" class="goal-preset-btn" data-val="200" data-click="selectReviewGoalPreset(200)">200 thẻ</button>
+          </div>
+          <input type="number" class="input-ctrl" id="inReviewLimit" min="0" max="9999" step="1" required placeholder="0" data-input="syncGoalPresetHighlight()" />
+        </div>
+
+        <hr class="goal-divider" />
+
+        <div class="form-group">
+          <label class="form-label">3. Ngưỡng san tải SRS tự động mỗi ngày (mặc định: 30)</label>
+          <div class="goal-presets" id="softCapPresets" style="margin-bottom:8px;">
+            <button type="button" class="goal-preset-btn" data-val="20" data-click="selectSoftCapPreset(20)">20 thẻ</button>
+            <button type="button" class="goal-preset-btn" data-val="30" data-click="selectSoftCapPreset(30)">30 thẻ (Chuẩn)</button>
+            <button type="button" class="goal-preset-btn" data-val="45" data-click="selectSoftCapPreset(45)">45 thẻ</button>
+            <button type="button" class="goal-preset-btn" data-val="60" data-click="selectSoftCapPreset(60)">60 thẻ</button>
+            <button type="button" class="goal-preset-btn" data-val="80" data-click="selectSoftCapPreset(80)">80 thẻ</button>
+          </div>
+          <input type="number" class="input-ctrl" id="inSoftLoadCap" min="10" max="500" step="1" required placeholder="30" data-input="syncGoalPresetHighlight()" />
+          <div style="font-size:0.75rem; color:var(--crimson-soft); margin-top:4px;">Khi một ngày sắp tới chạm ngưỡng này, SRS tự động san bớt thẻ sang ngày kế tiếp nhẹ tải hơn.</div>
+        </div>
+
+        <hr class="goal-divider" />
+
+        <div class="form-group">
+          <label class="form-label">4. Thuật toán lập lịch SRS (Nâng cấp FSRS 4.5)</label>
+          <input type="hidden" id="inSrsEngine" value="sm2" />
+          <input type="hidden" id="inFsrsRetention" value="0.90" />
+          <div class="srs-engine-grid" id="srsEngineSelector">
+            <button type="button" class="srs-engine-card active" data-engine="sm2" data-click="selectSrsEnginePreset('sm2')">
+              <span class="sec-title">SM-2 · Cổ điển</span>
+              <span class="sec-sub">Ổn định, quen thuộc, giữ nguyên nhịp ôn truyền thống.</span>
+            </button>
+            <button type="button" class="srs-engine-card" data-engine="fsrs" data-click="selectSrsEnginePreset('fsrs')">
+              <span class="sec-title">🧠 FSRS 4.5 · Hiện đại</span>
+              <span class="sec-sub">Tối ưu đường cong quên Anki mới — giảm 20–30% thẻ ôn thừa.</span>
+            </button>
+          </div>
+          <div id="fsrsRetentionWrap" style="display:none; margin-top:8px;">
+            <div style="font-size:0.76rem; font-weight:700; color:var(--crimson); margin-bottom:5px;">Tỉ lệ nhớ mục tiêu (Desired Retention):</div>
+            <div class="goal-presets" id="fsrsRetentionPresets">
+              <button type="button" class="goal-preset-btn" data-ret="0.85" data-click="selectFsrsRetentionPreset('0.85')">85% (Nhẹ nhất)</button>
+              <button type="button" class="goal-preset-btn active" data-ret="0.90" data-click="selectFsrsRetentionPreset('0.90')">90% (Chuẩn Anki)</button>
+              <button type="button" class="goal-preset-btn" data-ret="0.93" data-click="selectFsrsRetentionPreset('0.93')">93% (Chắc tay)</button>
+              <button type="button" class="goal-preset-btn" data-ret="0.95" data-click="selectFsrsRetentionPreset('0.95')">95% (Siêu chắc)</button>
+            </div>
+            <div style="font-size:0.73rem; color:var(--crimson-soft); margin-top:4px;">Tự động kế thừa toàn bộ lịch sử tiến độ SM-2 hiện có, không reset bất kỳ thẻ nào.</div>
+            <div class="v24-fsrs-opt-box" id="v24FsrsOptimizerBox">
+              <div class="v24-opt-head">
+                <span class="v24-opt-title">🧠 FSRS Optimizer — Hiệu chuẩn theo trí nhớ của bạn</span>
+                <span class="v24-scale-badge" id="v24FsrsScaleBadge">Chuẩn 1.00×</span>
+              </div>
+              <div class="v24-opt-status" id="v24FsrsOptStatus">Đang phân tích dữ liệu ôn tập...</div>
+              <div class="v24-opt-actions">
+                <button type="button" class="btn btn-primary btn-xs" data-click="runFsrsPersonalOptimizer()">⚡ Tối ưu ngay</button>
+                <button type="button" class="btn btn-outline btn-xs" data-click="resetFsrsPersonalOptimizer()">↺ Mặc định 1.00×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="goal-divider" />
+        <div class="form-group" id="v24ReminderSection">
+          <label class="form-label">5. Nhắc lịch học thông minh (Chống đứt chuỗi · Xuất .ics / Google Calendar)</label>
+          <div class="v24-reminder-box">
+            <div class="v24-rem-row">
+              <label for="inStudyReminderTime" style="font-size:0.78rem; font-weight:700;">Giờ ôn hằng ngày:</label>
+              <input type="time" id="inStudyReminderTime" class="input-ctrl v24-rem-time-input" value="20:30" />
+              <button type="button" class="btn btn-outline btn-xs" id="btnToggleWebNotify" data-click="toggleWebReminderNotify()">🔕 Nhắc trình duyệt: TẮT</button>
+            </div>
+            <div class="v24-rem-actions">
+              <button type="button" class="btn btn-primary btn-xs" data-click="downloadStudyReminderIcs()">📅 Tải lịch .ics (Lặp ngày)</button>
+              <button type="button" class="btn btn-outline btn-xs" data-click="openStudyReminderGoogleCal()">📆 Thêm Google Calendar</button>
+            </div>
+            <div id="v24HardUnlockHint" style="font-size:0.73rem; color:var(--crimson-soft); margin-top:6px;">✨ Tự động đính kèm liên kết mở thẳng Tab Ôn tập (02).</div>
+            <div class="v26-vault-row">
+              <span id="v26AudioVaultStatus">💾 Audio Vault Offline: đang kiểm tra...</span>
+              <button type="button" class="btn btn-outline btn-xs" data-click="v26AudioVaultClear()">Dọn cache âm thanh</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="helper-box" style="margin-bottom:16px;">
+          Hôm nay: đã học <strong id="goalModalNewToday">0</strong> thẻ mới và ôn xong <strong id="goalModalReviewToday">0</strong> thẻ cũ. Khuyên để <strong>Thẻ ôn cũ = Không giới hạn (0)</strong> để thẻ đến hạn luôn được ôn đúng điểm vàng trước khi quên.
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline" data-click="closeGoalModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT VOCAB MODAL -->
+  <div class="modal-backdrop" id="cardModal" data-backdrop-close="closeCardModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="card-title" id="modalTitle">Thêm từ vựng mới</h3>
+        <button class="close-btn" data-click="closeCardModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="cardForm" data-submit="saveCardFromModal(event)">
+        <input type="hidden" id="editCardId" />
+        <div class="form-group">
+          <label class="form-label">1. Tiếng Trung (Chữ Hán) *</label>
+          <input type="text" class="input-ctrl" id="inHanzi" required placeholder="Ví dụ: 经验" style="font-family:var(--font-hanzi); font-size:1.3rem;" data-input-multi="maybeAutoSuggestModalTopic(); checkModalHanziDuplicate()" />
+          <div class="modal-dup-warn" id="modalDupWarning"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. Pinyin *</label>
+          <input type="text" class="input-ctrl" id="inPinyin" required placeholder="Ví dụ: jīngyàn (hoặc gõ jing1yan4 rồi bấm chuyển dấu)" data-input="updateModalPinyinHelper()" />
+          <div class="modal-py-helper" id="modalPinyinHelper"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. Nghĩa tiếng Việt *</label>
+          <input type="text" class="input-ctrl" id="inMeaning" required placeholder="Ví dụ: Kinh nghiệm" data-input="maybeAutoSuggestModalTopic()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">4. Câu ví dụ (tự nhập)</label>
+          <textarea class="textarea-ctrl" id="inExample" rows="3" placeholder="Ví dụ: 他在工厂有很多工作经验。" data-input="maybeAutoSuggestModalTopic()"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">5. Pinyin &amp; Nghĩa câu ví dụ (tùy chọn — tự động lấy khi ôn nếu bỏ trống)</label>
+          <input type="text" class="input-ctrl" id="inExamplePinyin" placeholder="Pinyin câu ví dụ: Tā zài gōngchǎng yǒu hěn duō gōngzuò jīngyàn." style="margin-bottom:6px;" />
+          <textarea class="textarea-ctrl" id="inExampleMeaning" rows="2" placeholder="Nghĩa tiếng Việt câu ví dụ: Anh ấy có rất nhiều kinh nghiệm làm việc ở nhà máy."></textarea>
+        </div>
+        <div class="form-group">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;"><label class="form-label" style="margin:0;">6. Ghi chú / Chiết tự bộ thủ (Mẹo nhớ)</label><button type="button" class="btn btn-outline btn-xs" data-click="autoSuggestNoteInCardModal()">✨ Gợi ý ghi chú tự động</button></div>
+          <textarea class="textarea-ctrl" id="inNote" rows="3" placeholder="Ví dụ: 休 = Nhân đứng (亻) tựa gốc cây (木) → nghỉ ngơi"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">7. Chủ đề chuẩn song ngữ (Chọn 1 chạm)</label>
+          <input type="text" class="input-ctrl" id="inTag" list="tagDatalist" placeholder="Chọn 1 trong 21 chủ đề chuẩn bên dưới (hoặc gõ chủ đề mới 中文 · Tiếng Việt)" data-input="onModalTagManualInput()" />
+          <div id="modalTopicAutoHint" style="font-size:0.75rem; color:var(--olive); font-weight:600; margin-top:4px; min-height:16px;"></div>
+          <div class="topic-chip-picker" id="modalTopicChipPicker"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn btn-outline" data-click="closeCardModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thẻ từ vựng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JSON BACKUP RESTORE OPTIONS MODAL -->
+  <div class="modal-backdrop" id="restoreJsonModal" data-backdrop-close="closeRestoreJsonModal">
+    <div class="modal-box" style="max-width:500px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Khôi phục bản sao lưu (.json)</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);" id="restoreJsonSummary">Đang đọc dữ liệu...</div>
+        </div>
+        <button class="close-btn" data-click="closeRestoreJsonModal()" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="restore-opt-list">
+        <label class="restore-opt">
+          <input type="radio" name="restoreJsonMode" value="overwrite" checked />
+          <div>
+            <div class="restore-opt-title">1. Ghi đè sạch hoàn toàn (Khuyên dùng)</div>
+            <div class="restore-opt-desc">Thay thế toàn bộ kho từ &amp; lịch sử hiện tại bằng đúng nội dung file sao lưu. Nếu đang bật đồng bộ Firebase, dữ liệu trên đám mây cũng được ghi đè sạch (không bị kéo ngược các thẻ cũ quay lại).</div>
+          </div>
+        </label>
+
+        <label class="restore-opt">
+          <input type="radio" name="restoreJsonMode" value="merge" />
+          <div>
+            <div class="restore-opt-title">2. Gộp với dữ liệu hiện tại</div>
+            <div class="restore-opt-desc">Giữ lại toàn bộ thẻ đang có trên thiết bị/đám mây và bổ sung các thẻ từ file sao lưu (ưu tiên bản chỉnh sửa mới hơn nếu trùng ID, cộng gộp lịch sử ngày học).</div>
+          </div>
+        </label>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline" data-click="closeRestoreJsonModal()">Hủy</button>
+        <button type="button" class="btn btn-primary" data-click="confirmJsonBackupRestore()">Xác nhận khôi phục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMART BACKLOG REBALANCER MODAL -->
+  <div class="modal-backdrop" id="rebalanceModal" data-backdrop-close="closeRebalanceModal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">⚖ Dàn đều lịch ôn thông minh</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);">San nhẹ các ngày bị dồn tải về ngưỡng mềm — giữ nguyên toàn bộ chu kỳ &amp; mốc thành thạo</div>
+        </div>
+        <button class="close-btn" data-click="closeRebalanceModal()" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="rebalIncludeOverdue" checked data-change="renderRebalanceModalPreview()" style="accent-color:var(--crimson);" />
+            Gồm cả thẻ quá hạn (nếu quá tải hôm nay)
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600;">
+            Ngưỡng/ngày:
+            <input type="number" id="rebalTargetCap" class="input-ctrl" min="10" max="500" value="30" style="width:76px; padding:5px 8px; font-size:0.84rem;" data-input="renderRebalanceModalPreview()" />
+          </label>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; color:var(--crimson);">
+          <input type="checkbox" id="rebalFillEmptyDays" checked data-change="onRebalFillEmptyToggle()" style="accent-color:var(--crimson);" />
+          Lấp đầy khung 14 ngày tới sát ngưỡng trần (ưu tiên kéo từ hẹn gần trước, thẻ xa 1.1+ tháng kéo sau)
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600; cursor:pointer; color:var(--ink-body);">
+          <input type="checkbox" id="rebalAutoFill14" data-change="onRebalAutoFill14Toggle()" style="accent-color:var(--crimson);" />
+          Tự động kéo thẻ tương lai vào khung 14 ngày (mặc định tắt — để tự chủ động bấm ôn trước ngày mai)
+        </label>
+      </div>
+
+      <div id="rebalancePreviewBody"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnUndoRebalance" style="display:none;" data-click="undoLastRebalance()">↩ Hoàn tác lần dàn gần nhất</button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button type="button" class="btn btn-outline" data-click="closeRebalanceModal()">Đóng</button>
+          <button type="button" class="btn btn-primary" id="btnApplyRebalance" data-click="applySmartRebalance()">Áp dụng dàn đều</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK CHANGE TOPIC MODAL -->
+  <div class="modal-backdrop" id="bulkTopicModal" data-backdrop-close="closeBulkTopicModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">🏷 Đổi chủ đề hàng loạt</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);" id="bulkTopicSubtitle">Chọn chủ đề mới cho các từ đang tích chọn</div>
+        </div>
+        <button class="close-btn" data-click="closeBulkTopicModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="bulkTopicInput">Chủ đề đích (Chọn 1 chạm hoặc nhập 中文 · Tiếng Việt)</label>
+        <input type="text" class="input-ctrl" id="bulkTopicInput" list="tagDatalist" placeholder="Chọn từ 21 chủ đề chuẩn bên dưới..." data-input="syncBulkTopicChips()" />
+        <div class="topic-chip-picker" id="bulkTopicChipPicker"></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline" data-click="closeBulkTopicModal()">Hủy</button>
+        <button type="button" class="btn btn-primary" data-click="confirmBulkTopicChange()">Lưu đổi chủ đề</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANZI STROKE ORDER & WRITING PRACTICE MODAL -->
+  <div class="modal-backdrop" id="strokeModal" style="z-index:185;" data-backdrop-close="closeStrokeModal">
+    <div class="modal-box stroke-modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title" style="margin-bottom:2px;">✍️ Thứ tự nét &amp; Tập viết chữ Hán</h3>
+          <div class="stroke-word-meta">
+            <span class="stroke-word-hanzi" id="strokeModalWord">—</span>
+            <span class="stroke-word-pinyin" id="strokeModalPinyin"></span>
+            <span class="stroke-word-meaning" id="strokeModalMeaning"></span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" data-click="closeStrokeModal()" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="stroke-char-tabs" id="strokeCharTabs"></div>
+
+      <div class="stroke-stage-wrap">
+        <div class="stroke-tianzige">
+          <div id="strokeWriterTarget"></div>
+        </div>
+      </div>
+
+      <div class="stroke-status-bar" id="strokeStatusText">Chọn nút Xem nét mẫu hoặc vẽ trực tiếp vào ô chữ điền (田).</div>
+
+      <div class="stroke-controls-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btnStrokeAnimate" data-click="animateStrokeChar()">▶ Xem nét mẫu</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnStrokeQuiz" data-click="startStrokeQuiz()">✍️ Tự tập viết</button>
+        <button type="button" class="btn btn-outline btn-sm btn-stroke-mini" id="btnStrokeSpeed" data-click="toggleStrokeSpeed()">🐢 Chậm 0.6x</button>
+        <button type="button" class="btn btn-outline btn-sm btn-stroke-mini active-toggle" id="btnStrokeOutline" data-click="toggleStrokeOutline()">👁 Nét mờ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-click="resetStrokeWriter()">↺ Viết lại</button>
+        <button type="button" class="btn btn-outline btn-sm" data-click="speakStrokeWord()">🔊 Nghe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PODCAST (AUDIO LOOP / SHADOWING) OVERLAY -->
+  <div class="podcast-overlay" id="podcastOverlay" role="dialog" aria-modal="true" aria-label="Chế độ Nghe thụ động Podcast &amp; Shadowing">
+    <div class="pc-topbar">
+      <div class="pc-top-left">
+        <span class="pc-pill" id="pcCounterPill">0 / 0</span>
+        <span class="pc-pill live-on" id="pcEnginePill" title="Nguồn giọng đọc đang dùng (tự chuyển về Web Speech API khi mất mạng)">🌐 AI Online</span>
+        <span class="pc-pill" id="pcSleepPill" style="display:none;">⏱ --:--</span>
+        <span class="pc-pill" id="pcWakePill">☀ Đang giữ sáng...</span>
+        <span class="pc-pill" id="pcMediaPill" title="Hỗ trợ nút dừng/chuyển bài trên tai nghe Bluetooth &amp; màn hình khóa">🎧 Tai nghe sẵn sàng</span>
+      </div>
+      <div class="pc-top-right">
+        <button type="button" class="sb-icon-btn" id="pcAiCfgBtn" data-click="openAiVoiceSettingsModal()" title="Cài đặt giọng đọc AI trực tuyến &amp; API Key (tùy chọn)">⚙ Giọng AI</button>
+        <button type="button" class="sb-icon-btn" id="pcOledBtn" data-click="togglePodcastOled()">🌑 Đen OLED</button>
+        <button type="button" class="sb-icon-btn sb-close" data-click="closePodcastMode()">✕ Đóng</button>
+      </div>
+    </div>
+
+    <div class="pc-stage">
+      <div class="pc-phase-bar" id="pcPhaseBar">
+        <span class="pc-pulse-dot" id="pcPulseDot"></span>
+        <span id="pcPhaseText">Đang chuẩn bị trình phát Podcast...</span>
+      </div>
+
+      <div class="pc-word-card" id="pcWordCard">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <div class="pc-dock">
+      <div class="sb-play-row">
+        <button type="button" class="sb-ctrl-btn" data-click="podcastStep(-1)" title="Từ trước (Phím ← hoặc chạm tai nghe)">◀ Trước</button>
+        <button type="button" class="sb-ctrl-btn sb-primary" id="pcPlayBtn" data-click="togglePodcastPlay()" title="Phát / Tạm dừng (Phím Space hoặc nút tai nghe)">⏸ Tạm dừng</button>
+        <button type="button" class="sb-ctrl-btn" data-click="replayPodcastCurrentWord()" title="Nghe lại từ này (Phím R)">↺ Nghe lại từ</button>
+        <button type="button" class="sb-ctrl-btn" id="pcMicBtn" data-click="triggerPodcastMicCheck()" title="Đọc to theo Podcast để chấm phát âm tiếng Trung (Phím M)">🎙 Đọc thử</button>
+        <button type="button" class="sb-ctrl-btn" data-click="podcastStep(1)" title="Từ tiếp theo (Phím → hoặc chạm tai nghe)">Tiếp ▶</button>
+        <button type="button" class="sb-ctrl-btn pc-flag-btn" id="pcFlagLeechBtn" data-click="flagCurrentPodcastCardForgotten()" title="Đánh dấu từ này hay quên (+1 lần quên · Phím F)">🩸 Quên (+1)</button>
+      </div>
+
+      <div class="sb-options-row">
+        <div class="sb-opt-group">
+          <label for="pcFilterSelect" style="font-weight:700; opacity:0.85;">Nguồn phát:</label>
+          <select id="pcFilterSelect" class="sb-select" data-change="onPodcastPoolChange()">
+            <option value="due">Đến hạn hôm nay</option>
+            <option value="learning">Đang trong chu kỳ</option>
+            <option value="new">Từ mới</option>
+            <option value="leech">Hay quên (≥ 3 lần)</option>
+          </select>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcTagSelect" style="font-weight:700; opacity:0.85;">Chủ đề:</label>
+          <select id="pcTagSelect" class="sb-select" data-change="onPodcastPoolChange()">
+            <option value="all">Tất cả chủ đề</option>
+          </select>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcOrderSelect" style="font-weight:700; opacity:0.85;">Thứ tự đọc:</label>
+          <select id="pcOrderSelect" class="sb-select" data-change="onPodcastOrderChange()">
+            <option value="zh_vi">Trung → Việt (Nghe hiểu)</option>
+            <option value="vi_zh">Việt → Trung (Phản xạ nhớ)</option>
+          </select>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcRepeatSelect" style="font-weight:700; opacity:0.85;">Lặp tiếng Trung:</label>
+          <select id="pcRepeatSelect" class="sb-select" data-change="onPodcastOptionChange()">
+            <option value="1">1 lần</option>
+            <option value="2" selected>2 lần (Chuẩn)</option>
+            <option value="3">3 lần</option>
+          </select>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcShadowSelect" style="font-weight:700; opacity:0.85;">Nghỉ Shadowing:</label>
+          <select id="pcShadowSelect" class="sb-select" data-change="onPodcastOptionChange()">
+            <option value="0">Không nghỉ</option>
+            <option value="2">2 giây</option>
+            <option value="3" selected>3 giây</option>
+            <option value="4">4 giây</option>
+            <option value="6">6 giây</option>
+          </select>
+        </div>
+        <div class="sb-opt-group">
+          <label class="v26-twoway-label" for="pcTwoWayShadowToggle" title="Tự động mở Mic chấm nhại theo trong khoảng nghỉ Shadowing">
+            <input type="checkbox" id="pcTwoWayShadowToggle" /> 🎙 Chấm nhại 2 chiều
+          </label>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcRateSelect" style="font-weight:700; opacity:0.85;">Tốc độ:</label>
+          <select id="pcRateSelect" class="sb-select" data-change="onPodcastOptionChange()">
+            <option value="0.7">0.7x (Chậm)</option>
+            <option value="0.85">0.85x (Vừa)</option>
+            <option value="1.0" selected>1.0x (Chuẩn)</option>
+            <option value="1.15">1.15x (Nhanh)</option>
+            <option value="1.3">1.3x (Rất nhanh)</option>
+          </select>
+        </div>
+
+        <div class="sb-opt-group">
+          <label for="pcSleepSelect" style="font-weight:700; opacity:0.85;">⏱ Hẹn giờ tắt:</label>
+          <select id="pcSleepSelect" class="sb-select" data-change="onPodcastSleepChange()">
+            <option value="0" selected>Không hẹn giờ</option>
+            <option value="once">Hết 1 vòng danh sách</option>
+            <option value="10">Sau 10 phút</option>
+            <option value="15">Sau 15 phút</option>
+            <option value="30">Sau 30 phút</option>
+            <option value="45">Sau 45 phút</option>
+            <option value="60">Sau 60 phút</option>
+          </select>
+        </div>
+
+        <label class="sb-check-lbl">
+          <input type="checkbox" id="pcSpeakViCheck" checked data-change="onPodcastOptionChange()" />
+          Đọc nghĩa tiếng Việt
+        </label>
+
+        <div class="sb-opt-group" id="pcZhVoiceGroup">
+          <label for="pcZhVoiceSelect" style="font-weight:700; opacity:0.85;">Giọng Trung:</label>
+          <select id="pcZhVoiceSelect" class="sb-select" style="max-width:195px;" data-change="onPodcastZhVoiceChange()">
+            <option value="online:female">🌐 AI Nữ (Tự nhiên)</option>
+            <option value="online:male">🌐 AI Nam (Trầm ấm)</option>
+          </select>
+          <button type="button" class="pc-voice-test-btn" data-click="testPodcastZhVoice()" title="Nghe thử giọng tiếng Trung đang chọn">🔊 Thử</button>
+        </div>
+
+        <div class="sb-opt-group" id="pcViVoiceGroup">
+          <label for="pcViVoiceSelect" style="font-weight:700; opacity:0.85;">Giọng Việt:</label>
+          <select id="pcViVoiceSelect" class="sb-select" style="max-width:195px;" data-change="onPodcastViVoiceChange()">
+            <option value="online:female">🌐 AI Nữ (Tự nhiên)</option>
+            <option value="online:male">🌐 AI Nam (Trầm ấm)</option>
+          </select>
+          <button type="button" class="pc-voice-test-btn" data-click="testPodcastViVoice()" title="Nghe thử giọng tiếng Việt đang chọn">🔊 Thử</button>
+        </div>
+
+        <label class="sb-check-lbl">
+          <input type="checkbox" id="pcSpeakExCheck" checked data-change="onPodcastOptionChange()" />
+          Đọc câu ví dụ
+        </label>
+
+        <label class="sb-check-lbl" id="pcExTwoSpeedWrap">
+          <input type="checkbox" id="pcExTwoSpeedCheck" checked data-change="onPodcastOptionChange()" />
+          Ví dụ 2 tốc độ (0.8x → 1.0x)
+        </label>
+
+        <label class="sb-check-lbl">
+          <input type="checkbox" id="pcShuffleCheck" checked data-change="onPodcastPoolChange()" />
+          Trộn ngẫu nhiên
+        </label>
+      </div>
+
+      <div class="pc-vi-warn" id="pcViVoiceWarn"></div>
+      <div class="pc-headphone-note">
+        🎧 Hỗ trợ phát liên tục ngay cả khi khóa/tắt màn hình điện thoại &amp; điều khiển qua tai nghe Bluetooth (cần giữ kết nối mạng và chọn giọng <strong>🌐 AI Online</strong>).
+      </div>
+    </div>
+  </div>
+
+  <!-- AI ONLINE TTS SETTINGS MODAL -->
+  <div class="modal-backdrop" id="aiVoiceModal" style="z-index:180;" data-backdrop-close="closeAiVoiceSettingsModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Cài đặt Giọng đọc AI Trực tuyến</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);">Phát qua trình phát âm thanh HTML5 chuẩn — vượt rào khóa giọng robot trên iPhone (Cốc Cốc &amp; Safari)</div>
+        </div>
+        <button class="close-btn" data-click="closeAiVoiceSettingsModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="aiVoiceForm" data-submit="saveAiVoiceSettings(event)">
+        <div class="form-group">
+          <label class="form-label" for="aiTtsProviderSelect">Nguồn giọng đọc trực tuyến</label>
+          <select class="select-ctrl" id="aiTtsProviderSelect" style="width:100%;" data-change="toggleAiKeyFields()">
+            <option value="free">🌐 AI Trực tuyến Miễn phí (Không cần Key · Khuyên dùng)</option>
+            <option value="azure">🎙 Microsoft Azure Neural (Hoài My / Nam Minh · Xiaoxiao / Yunxi)</option>
+            <option value="google">🎙 Google Cloud Neural2 / WaveNet (Cần API Key)</option>
+            <option value="openai">🎙 OpenAI TTS (Nova Nữ / Onyx Nam · Cần API Key)</option>
+            <option value="webspeech">📱 Chỉ dùng giọng trình duyệt (Web Speech API ngoại tuyến)</option>
+          </select>
+        </div>
+
+        <div id="aiTtsKeyFields" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="aiTtsApiKeyInput">API Key (Lưu riêng trên máy bạn)</label>
+            <input type="password" class="input-ctrl" id="aiTtsApiKeyInput" placeholder="Dán API Key của nhà cung cấp đã chọn..." autocomplete="off" />
+          </div>
+          <div class="form-group" id="aiTtsRegionGroup" style="display:none;">
+            <label class="form-label" for="aiTtsRegionInput">Azure Speech Region</label>
+            <input type="text" class="input-ctrl" id="aiTtsRegionInput" placeholder="VD: eastasia hoặc southeastasia" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem; font-weight:600; color:var(--ink-dark);">
+            <input type="checkbox" id="aiTtsGlobalCheck" checked style="accent-color:var(--crimson); transform:scale(1.1);" />
+            Dùng giọng AI Online cho toàn bộ web (Ôn tập, Kho từ &amp; Podcast)
+          </label>
+        </div>
+
+        <div class="helper-box" style="margin-bottom:16px;">
+          <strong>Cơ chế dự phòng tự động:</strong> Khi thiết bị mất mạng hoặc luồng trực tuyến gặp sự cố, web tự động chuyển mượt sang <strong>Web Speech API</strong> ngoại tuyến mà không làm gián đoạn buổi học.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline" data-click="closeAiVoiceSettingsModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu cài đặt giọng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIETNAMESE SEMANTIC GRADING SETTINGS MODAL -->
+  <div class="modal-backdrop" id="viAiGradingModal" style="z-index:182;" data-backdrop-close="closeViAiModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Chấm nghĩa gần đúng &amp; Đồng nghĩa (Mức 2)</h3>
+          <div style="font-size:0.82rem; color:var(--crimson-soft);">Chấp nhận từ đồng nghĩa tiếng Việt sát nghĩa chữ Hán (chỉ cần đúng 1 nghĩa)</div>
+        </div>
+        <button type="button" class="close-btn" data-click="closeViAiModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="viAiForm" data-submit="saveViAiSettings(event)">
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem; font-weight:700; color:var(--ink-dark);">
+            <input type="checkbox" id="viAiOnlineCheck" checked style="accent-color:var(--crimson); transform:scale(1.12);" data-change="toggleViAiKeyFields()" />
+            Bật đối chiếu đồng nghĩa Online (khi đáp án không khớp trực tiếp từ điển cục bộ)
+          </label>
+        </div>
+
+        <div id="viAiProviderWrap">
+          <div class="form-group">
+            <label class="form-label" for="viAiProviderSelect">Bộ máy đối chiếu đồng nghĩa Online</label>
+            <select class="select-ctrl" id="viAiProviderSelect" style="width:100%;" data-change="toggleViAiKeyFields()">
+              <option value="free">🌐 Tự động Miễn phí — Không cần API Key (Khuyên dùng)</option>
+              <option value="gemini">✨ Google Gemini 2.0 Flash (Chấm ngữ nghĩa sâu · Cần API Key)</option>
+              <option value="openai">🤖 OpenAI GPT-4o-mini (Chấm ngữ nghĩa sâu · Cần API Key)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="viAiKeyGroup" style="display:none;">
+            <label class="form-label" for="viAiApiKeyInput">API Key (Lưu riêng trên trình duyệt của bạn)</label>
+            <input type="password" class="input-ctrl" id="viAiApiKeyInput" placeholder="Dán API Key Gemini hoặc OpenAI..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="helper-box" style="margin-bottom:14px;">
+          <strong>Chấm 4 mức tự động:</strong><br/>
+          • <strong>Mức 1 (Đúng hoàn toàn):</strong> Khớp chuẩn 1 trong các nghĩa của thẻ.<br/>
+          • <strong>Mức 2 (Gần đúng / Đồng nghĩa):</strong> Khớp đồng nghĩa tiếng Việt, thiếu dấu hoặc lệch chính tả nhẹ (vẫn tính Đúng).<br/>
+          • <strong>Mức 3 (Đúng một phần):</strong> Trùng từ khóa nhưng chưa trọn ý.<br/>
+          • <strong>Mức 4 (Chưa khớp / Sai):</strong> Sai nghĩa hoặc bỏ trống.
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:0.8rem; color:var(--crimson-soft);">
+          <span id="viCustomSynCountText">Nghĩa đồng nghĩa cá nhân đã lưu: 0</span>
+          <button type="button" class="btn btn-outline btn-xs" data-click="clearViSemanticCache()">🧹 Xóa cache chấm Online</button>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline" data-click="closeViAiModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PSB-04 KEYBOARD SHORTCUTS DOSSIER MODAL (A3) -->
+  <div class="modal-backdrop" id="kbdShortcutsModal" style="z-index:190;" data-backdrop-close="closeKbdShortcutsModal">
+    <div class="modal-box" style="max-width:600px;">
+      <div class="modal-head">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:800; color:#C81D25; letter-spacing:0.1em;">PSB-04 // ZERO-MOUSE COMBAT MANUAL</div>
+          <h3 class="card-title">⌨ Bảng phím tắt chiến đấu bàn phím 100%</h3>
+        </div>
+        <button class="close-btn" data-click="closeKbdShortcutsModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="kbd-dossier-grid">
+        <div class="kbd-row"><span>Nộp đáp án vừa gõ</span><kbd>Enter</kbd></div>
+        <div class="kbd-row"><span>Chọn nhanh nút ★ Gợi ý</span><kbd>Space / Enter</kbd></div>
+        <div class="kbd-row"><span>Đánh giá SRS + Full FX Manga</span><kbd>1 · 2 · 3 · 4</kbd></div>
+        <div class="kbd-row"><span>Hỗ trợ cả cụm phím số</span><kbd>Numpad 1–4</kbd></div>
+        <div class="kbd-row"><span>Nghe lại từ + câu ví dụ</span><kbd>R</kbd></div>
+        <div class="kbd-row"><span>Nghe riêng câu ví dụ</span><kbd>Shift + R</kbd></div>
+        <div class="kbd-row"><span>Gợi ý tiến bộ / Mở Pinyin</span><kbd>Alt + H / Alt + P</kbd></div>
+        <div class="kbd-row"><span>Mở tập viết nét HanziWriter</span><kbd>W</kbd></div>
+        <div class="kbd-row"><span>Sửa nhanh thẻ đang ôn</span><kbd>E</kbd></div>
+        <div class="kbd-row"><span>Đảo Gõ Hán → Việt → Nghe</span><kbd>G</kbd></div>
+        <div class="kbd-row"><span>Bật / tắt Chế độ Tập trung (Zen)</span><kbd>Z</kbd></div>
+        <div class="kbd-row"><span>Giật dây Ripcord (Overdrive)</span><kbd>Shift + O</kbd></div>
+        <div class="kbd-row"><span>Khởi động Săn Quỷ (Boss Rush)</span><kbd>B</kbd></div>
+        <div class="kbd-row"><span>Hoàn tác bước vừa chấm</span><kbd>Ctrl + Z</kbd></div>
+        <div class="kbd-row"><span>Mở / đóng bảng phím tắt này</span><kbd>?</kbd></div>
+        <div class="kbd-row"><span>Đóng mọi hộp thoại / Cutscene</span><kbd>Esc</kbd></div>
+      </div>
+      <div class="helper-box" style="margin-bottom:14px;">
+        <strong>Mẹo nhịp chiến đấu:</strong> Giữ chuỗi trả lời đúng liên tiếp để đẩy thanh nhiệt <strong>CHAINSAW RPM lên 100%</strong> — máy cưa sẽ <strong>tự động nổ Overdrive / 35mm Fever (×2 Combo)</strong> hoàn toàn bằng bàn phím!
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" data-click="closeKbdShortcutsModal()">Đã rõ (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFTER-ACTION SESSION DOSSIER MODAL (C4) -->
+  <div class="modal-backdrop" id="sessionDossierModal" style="z-index:190;" data-backdrop-close="closeSessionDossierModal">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:800; color:#C81D25; letter-spacing:0.1em;">PUBLIC SAFETY DIV. 4 // LIVE REPORT</div>
+          <h3 class="card-title">📋 Hồ sơ tổng kết phiên ôn tập</h3>
+        </div>
+        <button class="close-btn" data-click="closeSessionDossierModal()" aria-label="Đóng">&times;</button>
+      </div>
+      <div id="sessionDossierModalBody"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-outline" data-click="closeSessionDossierModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="tagDatalist">
+    <option value="商务行政 · Kinh doanh &amp; Hành chính"></option>
+    <option value="生产制造 · Sản xuất &amp; QC"></option>
+    <option value="眼镜工艺 · Kỹ thuật Kính mắt"></option>
+    <option value="物流外贸 · Logistics &amp; Xuất nhập khẩu"></option>
+    <option value="财务金融 · Tài chính &amp; Kế toán"></option>
+    <option value="人力资源 · Nhân sự &amp; Lao động"></option>
+    <option value="法律合规 · Pháp lý &amp; Tuân thủ"></option>
+    <option value="环保安全 · Môi trường &amp; An toàn EHS"></option>
+    <option value="信息科技 · Công nghệ &amp; Tin học"></option>
+    <option value="饮食烹饪 · Ẩm thực &amp; Nấu nướng"></option>
+    <option value="医疗健康 · Y tế &amp; Sức khỏe"></option>
+    <option value="心理情感 · Tâm lý &amp; Cảm xúc"></option>
+    <option value="性格品德 · Tính cách &amp; Phẩm chất"></option>
+    <option value="人际社交 · Giao tiếp &amp; Ứng xử"></option>
+    <option value="生活器物 · Đồ dùng &amp; Kiến trúc"></option>
+    <option value="地理旅游 · Địa lý &amp; Du lịch"></option>
+    <option value="文教娱乐 · Văn hóa, Giáo dục &amp; Giải trí"></option>
+    <option value="日常动作 · Hành động &amp; Thao tác"></option>
+    <option value="通用概念 · Khái niệm &amp; Trạng thái chung"></option>
+    <option value="语法虚词 · Hư từ &amp; Liên từ"></option>
+    <option value="成语熟语 · Thành ngữ &amp; Cụm từ"></option>
+  </datalist>
+
+
+  <!-- CHAINSAW MAN v7 OVERDRIVE INTERACTIVE LAYER -->
+  <div id="csmImpactOverlay" aria-hidden="true">
+    <div class="csm-impact-sfx">
+      <span id="csmImpactWord">ギャリリリ!!</span>
+      <span class="csm-impact-sub" id="csmImpactSub">DEVIL HUNTER OVERDRIVE · ENGAGED</span>
+    </div>
+  </div>
+  <div id="hanziCharPopover" role="dialog" aria-label="Tra nhanh chữ Hán"></div>
+  <div id="csmRpmGauge" aria-live="polite" aria-hidden="true">
+    <div class="csm-rpm-head">
+      <span class="csm-rpm-label">⛓ CHAINSAW RPM</span>
+      <span class="csm-rpm-val" id="csmRpmVal">0%</span>
+    </div>
+    <div class="csm-rpm-track"><div class="csm-rpm-fill" id="csmRpmFill"></div></div>
+    <div class="csm-rpm-state" id="csmRpmState">IDLE · NHỊP GÕ</div>
+  </div>
+  <div id="csmComboBadge" aria-live="polite">
+    <span class="csm-combo-num" id="csmComboNum">COMBO ×2</span>
+    <span class="csm-combo-tier" id="csmComboTier">DEVIL HUNTER</span>
+  </div>
+  <div id="csmLightbox" data-backdrop-close="closeCsmLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh manga phóng lớn">
+    <div class="csm-lb-frame">
+      <img id="csmLbImg" src="" alt="" />
+      <div class="csm-lb-bar">
+        <span id="csmLbCap">PUBLIC SAFETY ARCHIVE</span>
+        <button type="button" class="csm-lb-close" data-click="closeCsmLightbox()">✕ ĐÓNG</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CHAINSAW MAN v11 TACTILE MANGA OVERDRIVE LAYER -->
+  <canvas id="csmSlashCanvas" aria-hidden="true"></canvas>
+  <div id="csmFocusLines" aria-hidden="true"></div>
+  <div id="csmRipcordCord" aria-hidden="true">
+    <div class="csm-cord-line" id="csmCordLine"></div>
+    <svg class="csm-cord-handle" viewBox="0 0 36 32" fill="none">
+      <polygon points="18,2 34,29 2,29" fill="#FF5A1F" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="18,10 26,24 10,24" fill="#FFFDF7" stroke="#111111" stroke-width="2"/>
+    </svg>
+    <div class="csm-cord-meter" id="csmCordMeter">KÉO XUỐNG · 0%</div>
+  </div>
+  <div id="csmCutsceneOverlay" data-click="closeCsmCutscene()" role="dialog" aria-modal="true" aria-label="Arc Rank-Up Cutscene">
+    <div class="csm-cut-band" id="csmCutBand">
+      <span class="csm-cut-kicker" id="csmCutKicker">PUBLIC SAFETY DIV. 4 // ARC UNLOCKED</span>
+      <span class="csm-cut-jp" id="csmCutJp">ボムの悪魔</span>
+      <span class="csm-cut-vi" id="csmCutVi">BÃO ĐÊM QUỶ BOM</span>
+      <span class="csm-cut-hint">BẤM HOẶC ESC ĐỂ BỎ QUA</span>
+    </div>
+  </div>
+  <div id="csmChapterFlash" aria-hidden="true">
+    <span class="csm-ch-num" id="csmChNum">CH. 01 // PUBLIC SAFETY DRILL</span>
+    <span class="csm-ch-title" id="csmChTitle">公安訓練 · PHIÊN ÔN TẬP</span>
+  </div>
+  <div id="csmCinemaBars" aria-hidden="true">
+    <div class="csm-cinema-bar top">🎬 FUJIMOTO 35MM MODE · 2× COMBO FEVER · 映画モード</div>
+    <div class="csm-cinema-bar bottom">PUBLIC SAFETY SPECIAL DIVISION 4 // CHAINSAW MAN ARCHIVE</div>
+  </div>
+
+  <div id="csmNoirVeil" class="csm-noir-veil" aria-hidden="true"></div>
+
+  <!-- Modular Minified JS Bundles (v24 Architecture — Deferred In-Order Execution) -->
+  <script src="./js/01-state-tts.v28.min.js" defer></script>
+  <script src="./js/02-srs-core.v28.min.js" defer></script>
+  <script src="./js/03-review-combat.v28.min.js" defer></script>
+  <script src="./js/04-vocab-sync-podcast.v28.min.js" defer></script>
+  <script src="./js/05-csm-tactile.v28.min.js" defer></script>
+  <script src="./js/06-v24-pro.v28.min.js" defer></script>
+  <script src="./js/06-v26-pro.v28.min.js" defer></script>
+  <script>
+    if (location.search.indexOf('selftest=1') !== -1) {
+      var st = document.createElement('script');
+      st.src = './js/selftest.v28.js';
+      st.defer = true;
+      document.body.appendChild(st);
+    }
+  </script>
+</body>
+</html>

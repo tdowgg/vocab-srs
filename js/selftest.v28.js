@@ -1,0 +1,405 @@
+/* =========================================================================
+   v24 AUTOMATED SELF-TEST SUITE (Lazy-loaded ONLY on ?selftest=1)
+   Runs 16 real end-to-end assertions & restores exact user localStorage!
+   ========================================================================= */
+(function runVocabV24SelfTest() {
+  'use strict';
+
+  function assert(cond, msg) {
+    if (!cond) throw new Error(msg);
+  }
+
+  function showBanner(pass, text) {
+    let el = document.getElementById('v24SelfTestBanner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'v24SelfTestBanner';
+      el.className = 'v24-selftest-banner';
+      document.body.prepend(el);
+    }
+    el.classList.toggle('is-pass', pass);
+    el.classList.toggle('is-fail', !pass);
+    el.textContent = text;
+  }
+
+  async function executeSuite() {
+    // Snapshot real state so self-test NEVER mutates user data
+    const backupStateJson = JSON.stringify(state);
+    const backupLs = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k) backupLs[k] = localStorage.getItem(k);
+    }
+
+    const passed = [];
+    const run = (name, fn) => {
+      fn();
+      passed.push(name);
+    };
+
+    try {
+      // 1. Architecture & Dead-Code Purge Checks
+      run('1. Single unified Lightbox (no duplicate #artLightboxModal)', () => {
+        assert(!document.getElementById('artLightboxModal'), 'Legacy duplicate #artLightboxModal must be removed');
+        assert(Boolean(document.getElementById('csmLightbox')), 'Unified #csmLightbox must exist');
+      });
+
+      run('2. SEO, Open Graph & Security Metadata present', () => {
+        assert(Boolean(document.querySelector('meta[name="description"]')), 'Missing meta description');
+        assert(Boolean(document.querySelector('meta[property="og:title"]')), 'Missing og:title');
+        assert(Boolean(document.querySelector('meta[property="og:image"]')), 'Missing og:image');
+      });
+
+      run('3. Pre-paint 71-Poster Side Wings Engine active (16 CSM + 55 Drive)', () => {
+        const imgs = document.querySelectorAll('#punkSideWings img');
+        assert(imgs.length === 4, 'Expected 4 side wing poster images');
+        assert(Array.isArray(window.CSM_WING_MASTER_POOL) && window.CSM_WING_MASTER_POOL.length === 71,
+          `Expected 71 posters in CSM_WING_MASTER_POOL, got ${window.CSM_WING_MASTER_POOL && window.CSM_WING_MASTER_POOL.length}`);
+        imgs.forEach(img => {
+          assert(img.getAttribute('src') && img.getAttribute('src').includes('./assets/'), 'Wing img must have pre-painted ./assets/ src');
+        });
+      });
+
+      // 4. FSRS 4.5 Mathematical Scheduling & Monotonicity
+      run('4. FSRS 4.5 scheduling Hard < Good < Easy + retention scaling', () => {
+        state.srsEngine = 'fsrs';
+        state.fsrsRetention = 0.90;
+        state.fsrsWeightScale = 1.0;
+        const card = createCardObject('测试', 'cèshì', 'kiểm thử', '这是一个测试。', DEFAULT_TAG);
+        card.interval = 6;
+        card.repetitions = 3;
+        card.fsrsS = 6;
+        card.fsrsD = 5;
+        card.lastReviewedAt = Date.now() - 6 * 86400000;
+        const pAgain = previewFsrsSchedule(card, 1, false, new Map());
+        const pHard = previewFsrsSchedule(card, 2, false, new Map());
+        const pGood = previewFsrsSchedule(card, 3, false, new Map());
+        const pEasy = previewFsrsSchedule(card, 4, false, new Map());
+        assert(pAgain.interval === 0 && pAgain.lapses === 1, 'FSRS Again must reset interval and increment lapses');
+        assert(pHard.interval >= 1 && pHard.interval < pGood.interval && pGood.interval < pEasy.interval,
+          `FSRS intervals must be strictly monotonic (got H=${pHard.interval}, G=${pGood.interval}, E=${pEasy.interval})`);
+      });
+
+      // 5. FSRS Personal Optimizer Empirical Calibration
+      run('5. FSRS Personal Optimizer calibrates weight scale from empirical history', () => {
+        const mockCards = [];
+        for (let i = 0; i < 20; i++) {
+          const c = createCardObject(`词${i}`, 'cí', 'từ', '', DEFAULT_TAG);
+          c.repetitions = 4;
+          c.lapses = i < 8 ? 2 : 0; // ~83% retention -> should shrink scale < 1.0
+          c.interval = 10;
+          c.fsrsS = 10;
+          mockCards.push(c);
+        }
+        state.fsrsRetention = 0.90;
+        const an = window.computeFsrsEmpiricalAnalysis(mockCards);
+        assert(an.enoughData === true, 'Optimizer must recognize 20 reviewed cards as enoughData');
+        assert(an.recommendedScale >= 0.75 && an.recommendedScale < 1.0,
+          `Expected recommendedScale < 1.0 for 83% retention vs 90% target, got ${an.recommendedScale}`);
+        state.fsrsWeightScale = 1.25;
+        const ivScaled = fsrsIntervalFromS(10, 0.90);
+        state.fsrsWeightScale = 0.80;
+        const ivTight = fsrsIntervalFromS(10, 0.90);
+        assert(ivScaled > ivTight, `Higher weightScale must yield longer interval (${ivScaled} vs ${ivTight})`);
+      });
+
+      // 6. SM-2 Legacy Scheduler Compatibility
+      run('6. SM-2 scheduling works when srsEngine = sm2', () => {
+        state.srsEngine = 'sm2';
+        const card = createCardObject('学习', 'xuéxí', 'học tập', '', DEFAULT_TAG);
+        const res = previewAnkiSchedule(card, 3, false, new Map());
+        assert(res.interval >= 1 && res.repetitions === 1, 'SM-2 Good on new card must advance repetitions to 1');
+      });
+
+      // 7. Vietnamese 3-Pass Level-05 Promotion Logic
+      run('7. Vietnamese 3-pass Level-05 promotion (Mastered -> Applied)', () => {
+        const card = createCardObject('成功', 'chénggōng', 'thành công', '', DEFAULT_TAG);
+        card.interval = 25;
+        card.repetitions = 5;
+        card.viPassCount = 2;
+        assert(getCardStatus(card) === 'mastered', 'Card with iv>=21 and viPassCount=2 must be mastered (03)');
+        card.viPassCount = 3;
+        assert(getCardStatus(card) === 'applied', 'Card with iv>=21 and viPassCount=3 must promote to applied (05)');
+      });
+
+      // 8. Confusable Word Radar Auto-Clear Logic (v27: requires 2 misses to activate)
+      run('8. Confusable Radar requires 2 misses and clears cleanly', () => {
+        const cA = createCardObject('买', 'mǎi', 'mua', '', DEFAULT_TAG);
+        const cB = createCardObject('卖', 'mài', 'bán', '', DEFAULT_TAG);
+        state.cards = [cA, cB];
+        state.confusablePairs = {};
+        recordConfusablePair(cA, cB);
+        assert(getConfusablePairCount() === 0, '1st miss must NOT yet enter active Cặp nhầm list');
+        recordConfusablePair(cA, cB);
+        assert(getConfusablePairCount() === 1, '2nd miss must activate Cặp nhầm pair');
+        resolveConfusablePairsOnRating(cA, 3, true, true);
+        resolveConfusablePairsOnRating(cB, 3, true, true);
+        assert(getConfusablePairCount() === 0, 'Confusable pair must auto-clear after both words pass');
+      });
+
+      // 9. Boss Rush (Săn Quỷ) Slay & Requeue Loop
+      run('9. Boss Rush slay clears boss and error re-enqueues it', () => {
+        const boss = createCardObject('恶魔', 'èmó', 'ác quỷ', '', DEFAULT_TAG);
+        boss.lapses = 4;
+        boss.bossSlainAt = 0;
+        boss.bossBountyAt = 100;
+        assert(isCardLeech(boss) === true && isCardBossSlain(boss) === false, 'Card with 4 lapses must qualify for Boss Rush');
+        boss.bossSlainAt = 200; // slain!
+        assert(isCardBossSlain(boss) === true, 'Slain boss must be marked slain');
+        boss.bossBountyAt = 300;
+        boss.bossSlainAt = 0; // missed again -> re-enqueued!
+        assert(isCardBossSlain(boss) === false, 'Re-missed word must return to Boss Rush pool');
+      });
+
+      // 10. Cloud Sync Conflict-Free Merge (incl. v24 fsrsWeightScale & studyReminderTime)
+      run('10. Cloud Sync merges cards, confusablePairs, and v24 settings cleanly', () => {
+        const now = Date.now();
+        const c1 = createCardObject('苹果', 'píngguǒ', 'táo', '', DEFAULT_TAG);
+        c1.updatedAt = now - 5000;
+        const c1Remote = { ...c1, meaning: 'quả táo', updatedAt: now };
+        const localSt = {
+          cards: [c1], reviewLogs: {}, deletedCardIds: {}, confusablePairs: {},
+          srsEngine: 'fsrs', fsrsRetention: 0.90, fsrsWeightScale: 1.0, studyReminderTime: '20:30',
+          settingsUpdatedAt: now - 5000, updatedAt: now - 5000
+        };
+        const remoteSt = {
+          cards: [c1Remote], reviewLogs: {}, deletedCardIds: {}, confusablePairs: {},
+          srsEngine: 'fsrs', fsrsRetention: 0.93, fsrsWeightScale: 0.92, studyReminderTime: '21:15',
+          settingsUpdatedAt: now, updatedAt: now
+        };
+        const merged = mergeLocalAndRemoteState(localSt, remoteSt);
+        assert(merged.mergedState.cards[0].meaning === 'quả táo', 'Newer remote card must win merge');
+        assert(merged.mergedState.fsrsRetention === 0.93, 'Newer remote fsrsRetention must win');
+        assert(merged.mergedState.fsrsWeightScale === 0.92, 'Newer remote fsrsWeightScale must sync');
+        assert(merged.mergedState.studyReminderTime === '21:15', 'Newer remote studyReminderTime must sync');
+      });
+
+      // 11. XSS Sanitization & Multi-Context Cloze Rotator
+      run('11. XSS escapeHtml + Multi-Context Cloze rotation', () => {
+        const dirty = `<img src=x onerror="alert('xss')">`;
+        const clean = escapeHtml(dirty);
+        assert(!clean.includes('<img') && clean.includes('&lt;img'), 'escapeHtml must neutralize HTML tags');
+        const multiCard = createCardObject('合同', 'hétóng', 'hợp đồng', '请签这份合同。|我们已经审核了新合同。', DEFAULT_TAG);
+        const sents = window.splitExampleSentences(multiCard.example);
+        assert(sents.length === 2, 'Multi-context splitter must extract 2 sentences');
+        const masked = maskTargetInExample(sents[0], multiCard.hanzi);
+        assert(masked.includes('[ ______ ]') && !masked.includes('合同'), 'Cloze mask must blank target Hanzi');
+      });
+
+      // 12. Smart Study Reminder (.ics RFC-5545 & Google Calendar URL)
+      run('12. Smart Study Reminder generates valid RFC-5545 .ics and Google Calendar URL', () => {
+        const ics = window.buildStudyReminderIcs('20:45');
+        assert(ics.includes('BEGIN:VCALENDAR') && ics.includes('RRULE:FREQ=DAILY') && ics.includes('BEGIN:VALARM') && ics.includes('T204500'),
+          'Generated .ics missing required RFC-5545 fields');
+        const gUrl = window.buildStudyReminderGoogleCalUrl('20:45');
+        assert(gUrl.includes('calendar.google.com/calendar/render') && gUrl.includes('RRULE%3AFREQ%3DDAILY'),
+          'Google Calendar URL format invalid');
+      });
+
+      // 13. Global Accessible Modal Focus-Trap Active
+      run('13. Accessible Modal Focus-Trap installed', () => {
+        assert(window.__V24_FOCUS_TRAP_ACTIVE__ === true, 'Focus-trap must be active');
+      });
+
+      // 14. Ecosystem Bridge Button to Điểm Danh present
+      run('14. 1-Click Điểm Danh bridge button rendered in Masthead', () => {
+        const btn = document.getElementById('v24DiemDanhBridgeBtn');
+        assert(Boolean(btn), 'Missing #v24DiemDanhBridgeBtn in masthead');
+        assert(/^https?:\/\//.test(window.getDiemDanhBridgeUrl()), 'Bridge URL must be valid http(s)');
+      });
+
+      // 15. Inline HTML Event Handlers Heavily Reduced + Safe Delegation Wired
+      run('15. Safe event delegation active and static inline onclick reduced', () => {
+        const delegatedCount = document.querySelectorAll('[data-click], [data-backdrop-close], [data-change]').length;
+        assert(delegatedCount >= 80, `Expected >=80 delegated controls, found ${delegatedCount}`);
+      });
+
+      // 16. Dead NANA / Midnight Dark CSS & Banner Video Purged
+      run('16. Legacy dead banner video and midnight-dark class cleaned', () => {
+        assert(!document.querySelector('.masthead-zine-banner video'), 'Dead banner video element must not exist');
+        assert(!document.documentElement.classList.contains('theme-midnight-dark'), 'Dead midnight-dark class must not be active');
+      });
+
+      // 17. Zero static inline HTML event handlers (verified against raw ./index.html)
+      {
+        const rawResp = await fetch('./index.html', { cache: 'no-store' });
+        const rawText = await rawResp.text();
+        const staticOnly = rawText.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+        const rawMatches = staticOnly.match(/\son(?:click|change|input|keydown|keyup|submit)\s*=/gi) || [];
+        assert(rawMatches.length === 0, `Expected 0 static inline handlers in index.html, found ${rawMatches.length}`);
+        passed.push('17. Zero static inline event handlers in index.html (0 found)');
+      }
+
+      // 18. IndexedDB Offline Audio Vault (round-trip async test)
+      if (typeof window.v26AudioVaultPut === 'function') {
+        const testKey = '__selftest_vault_clip__';
+        const dummyBlob = new Blob([new Uint8Array(512)], { type: 'audio/mpeg' });
+        const saved = await window.v26AudioVaultPut(testKey, dummyBlob);
+        assert(saved === true, 'Audio Vault put must succeed');
+        const url = await window.v26AudioVaultGet(testKey);
+        assert(typeof url === 'string' && url.startsWith('blob:'), 'Audio Vault get must return blob URL');
+        const st = await window.v26AudioVaultStats();
+        assert(st.count >= 1, 'Audio Vault stats must report stored clip');
+        await window.v26AudioVaultDelete(testKey);
+        passed.push('18. IndexedDB Offline Audio Vault round-trip PASS');
+      } else {
+        throw new Error('v26AudioVaultPut missing');
+      }
+
+      // 19. Visual 4-Tone Pitch Contour parser & SVG coach
+      run('19. Visual 4-Tone Pitch Contour SVG parses all 5 Mandarin tones', () => {
+        const tones = window.parsePinyinToneContours('mā má mǎ mà ma');
+        assert(JSON.stringify(tones) === '[1,2,3,4,5]', `Expected [1,2,3,4,5], got ${JSON.stringify(tones)}`);
+        const svg = window.buildToneContourSvgHtml('zhōngguó');
+        assert(svg.includes('<svg') && svg.includes('v26-tone-strip'), 'Tone contour SVG markup missing');
+      });
+
+      // 20. Dynamic Multi-Pattern Context Cloze (works on 1-sentence cards too)
+      run('20. Dynamic Multi-Pattern Cloze generates structural clue frame', () => {
+        const single = createCardObject('合同', 'hétóng', 'hợp đồng', '请签这份合同。', DEFAULT_TAG);
+        const f0 = window.getDynamicContextCloze(single);
+        assert(f0.mode === 'sentence' && f0.total === 2, 'First pattern must be sentence mode');
+        window.cycleCardPatternCloze(single.id);
+        const f1 = window.getDynamicContextCloze(single);
+        assert(f1.mode === 'structural' && f1.text.includes('Thanh:'), 'Second pattern must provide structural tone clue');
+      });
+
+      // 21. 2-Way Interactive Sentence Shadowing Grader
+      run('21. 2-Way Podcast Shadowing grader scores exact vs mismatch', () => {
+        const ok = window.gradeShadowingTranscript('我们一起学习', '我们一起学习');
+        assert(ok.pct === 100 && ok.pass === true, `Expected 100% pass, got ${JSON.stringify(ok)}`);
+        const miss = window.gradeShadowingTranscript('明天去吃饭', '我们一起学习');
+        assert(miss.pct < 50 && miss.pass === false, `Expected low fail score, got ${JSON.stringify(miss)}`);
+      });
+
+      // 22. Live Điểm Danh Bridge URL + 2-Way Shadowing Toggle present
+      run('22. Điểm Danh GitHub Pages bridge & 2-Way Shadowing toggle ready', () => {
+        assert(window.getDiemDanhBridgeUrl().includes('tdowgg.github.io'), 'Default bridge URL must point to tdowgg.github.io');
+        assert(Boolean(document.getElementById('pcTwoWayShadowToggle')), 'Missing #pcTwoWayShadowToggle');
+      });
+
+      // 23. v27 Mask BOTH Hanzi AND Pinyin in meaning (no HTML tag corruption)
+      run('23. maskTargetInMeaning masks both Hanzi and Pinyin safely', () => {
+        const masked = maskTargetInMeaning('Kể lại (ví dụ: 叙述经过 xùshù jīngguò · 如实叙述 rúshí xùshù)', '叙述', 'xù shù');
+        assert(!masked.includes('叙述'), 'Hanzi must be masked in meaning');
+        assert(!/xù\s*shù/i.test(masked), 'Tone-marked Pinyin must be masked in meaning');
+        assert(masked.includes('<strong style="color:var(--crimson);">[ ___ ]</strong>'), 'Mask placeholder HTML must stay intact');
+      });
+
+      // 24. v27 Săn Quỷ uncapped (returns true total > 12)
+      run('24. Săn Quỷ shows true total count without 12-word cap', () => {
+        const savedCards = state.cards;
+        const savedTag = reviewTagFilter;
+        reviewTagFilter = 'all';
+        const mockBosses = [];
+        for (let i = 0; i < 15; i++) {
+          const b = createCardObject(`鬼${i}`, 'guǐ', `quỷ ${i}`, '', DEFAULT_TAG);
+          b.lapses = 4;
+          b.bossSlainAt = 0;
+          b.bossBountyAt = 100;
+          mockBosses.push(b);
+        }
+        state.cards = mockBosses;
+        const found = getBossRushCandidateCards();
+        state.cards = savedCards;
+        reviewTagFilter = savedTag;
+        assert(found.length === 15, `Expected all 15 bosses without 12-cap, got ${found.length}`);
+      });
+
+      // 25. v27 Cặp nhầm re-entry also requires 2 fresh misses after clear
+      run('25. Confusable pair requires 2 fresh misses to re-enter after clear', () => {
+        const cA = createCardObject('已', 'yǐ', 'đã', '', DEFAULT_TAG);
+        const cB = createCardObject('己', 'jǐ', 'tự mình', '', DEFAULT_TAG);
+        state.cards = [cA, cB];
+        state.confusablePairs = {};
+        recordConfusablePair(cA, cB);
+        recordConfusablePair(cA, cB);
+        assert(getConfusablePairCount() === 1, '2 misses -> active');
+        resolveConfusablePairsOnRating(cA, 3, true, true);
+        resolveConfusablePairsOnRating(cB, 3, true, true);
+        assert(getConfusablePairCount() === 0, 'Cleared after both pass');
+        recordConfusablePair(cA, cB);
+        assert(getConfusablePairCount() === 0, '1 fresh miss after clear must stay 0');
+        recordConfusablePair(cA, cB);
+        assert(getConfusablePairCount() === 1, '2nd fresh miss after clear re-activates pair');
+      });
+
+      // 26. v27 IME-friendly Reaction thresholds + Smart Memory Note builder
+      run('26. IME-friendly Reaction thresholds & Smart Note generator work', () => {
+        assert(getReactionBadgeMeta(4000).cls === 'is-instinct', '4.0s must be Bản năng (<4.5s)');
+        assert(getReactionBadgeMeta(8000).cls === 'is-fast', '8.0s must be Nhanh (4.5–8.5s)');
+        assert(getReactionBadgeMeta(12000).cls === 'is-steady', '12.0s must be Ổn (8.5–13s)');
+        assert(getReactionBadgeMeta(14000).cls === 'is-slow', '14.0s must be Chậm (>13s)');
+        const note = window.buildSmartMemoryNoteForCard(
+          createCardObject('叙述', 'xùshù', 'kể lại', '', DEFAULT_TAG),
+          [createCardObject('描述', 'miáoshù', 'miêu tả', '', DEFAULT_TAG)]
+        );
+        assert(note && note.includes('描述') && note.includes('Thanh 4-4'), `Smart note missing links/tones: ${note}`);
+      });
+
+      // 27. v28 Full-page GPU Noir veil toggles cleanly without body filter
+      run('27. Full-page GPU Noir veil toggles cleanly without body filter', () => {
+        const wasNoir = document.body.classList.contains('csm-ink-noir');
+        if (wasNoir) window.toggleCsmNoirMode();
+        const veil = document.getElementById('csmNoirVeil');
+        assert(!!veil, 'Missing #csmNoirVeil overlay');
+        const baseCs = getComputedStyle(veil);
+        assert(baseCs.position === 'fixed', `#csmNoirVeil must be position:fixed, got ${baseCs.position}`);
+        assert(baseCs.pointerEvents === 'none', `#csmNoirVeil must be pointer-events:none, got ${baseCs.pointerEvents}`);
+
+        window.toggleCsmNoirMode();
+        const btn = document.getElementById('csmNoirBtn');
+        assert(
+          document.documentElement.classList.contains('csm-ink-noir') &&
+          document.body.classList.contains('csm-ink-noir'),
+          'html & body must both have csm-ink-noir when Noir is ON'
+        );
+        assert(btn && btn.classList.contains('is-noir-active') && btn.getAttribute('aria-pressed') === 'true', '#csmNoirBtn active state missing');
+        assert(getComputedStyle(document.body).filter === 'none', 'body must NOT have CSS filter (preserves position:fixed)');
+        const onCs = getComputedStyle(veil);
+        assert(onCs.visibility === 'visible', `#csmNoirVeil must be visible when ON, got ${onCs.visibility}`);
+        const bf = onCs.backdropFilter || onCs.webkitBackdropFilter || '';
+        assert(bf.includes('grayscale') || onCs.mixBlendMode === 'saturation', `Noir veil missing grayscale backdropFilter/blendMode: ${bf} / ${onCs.mixBlendMode}`);
+
+        window.toggleCsmNoirMode();
+        assert(
+          !document.documentElement.classList.contains('csm-ink-noir') &&
+          !document.body.classList.contains('csm-ink-noir'),
+          'html & body must both remove csm-ink-noir when Noir is OFF'
+        );
+        assert(btn && !btn.classList.contains('is-noir-active') && btn.getAttribute('aria-pressed') === 'false', '#csmNoirBtn inactive state mismatch');
+
+        if (wasNoir) window.toggleCsmNoirMode();
+      });
+
+      // Restore exact user state & localStorage cleanly
+      Object.assign(state, JSON.parse(backupStateJson));
+      localStorage.clear();
+      Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
+      if (typeof refreshAllViews === 'function') refreshAllViews();
+
+      const msg = `SELFTEST:PASS — ${passed.length}/27 assertions passed.`;
+      document.title = 'SELFTEST:PASS';
+      showBanner(true, msg);
+      console.info('[v28 SelfTest]', msg, passed);
+    } catch (err) {
+      // Restore even on failure
+      try {
+        Object.assign(state, JSON.parse(backupStateJson));
+        localStorage.clear();
+        Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
+        if (typeof refreshAllViews === 'function') refreshAllViews();
+      } catch (_) {}
+      const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/27)`;
+      document.title = `SELFTEST:FAIL:${err.message}`;
+      showBanner(false, msg);
+      console.error('[v28 SelfTest]', err);
+    }
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(executeSuite, 220);
+  } else {
+    window.addEventListener('DOMContentLoaded', () => setTimeout(executeSuite, 220));
+  }
+})();

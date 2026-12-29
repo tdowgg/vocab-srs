@@ -1,0 +1,25 @@
+{
+  "name": "Dylan松阳 — Kho Từ Vựng Cá Nhân",
+  "short_name": "Dylan松阳",
+  "description": "Học từ vựng tiếng Trung SRS, Podcast nghe nền & luyện viết chữ Hán",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
