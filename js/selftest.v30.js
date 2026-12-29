@@ -50,11 +50,11 @@
         assert(Boolean(document.querySelector('meta[property="og:image"]')), 'Missing og:image');
       });
 
-      run('3. Pre-paint 71-Poster Side Wings Engine active (16 CSM + 55 Drive)', () => {
+      run('3. Pre-paint 74-Poster Daily Engine active (16 CSM + 3 Strip + 55 Drive)', () => {
         const imgs = document.querySelectorAll('#punkSideWings img');
         assert(imgs.length === 4, 'Expected 4 side wing poster images');
-        assert(Array.isArray(window.CSM_WING_MASTER_POOL) && window.CSM_WING_MASTER_POOL.length === 71,
-          `Expected 71 posters in CSM_WING_MASTER_POOL, got ${window.CSM_WING_MASTER_POOL && window.CSM_WING_MASTER_POOL.length}`);
+        assert(Array.isArray(window.CSM_WING_MASTER_POOL) && window.CSM_WING_MASTER_POOL.length === 74,
+          `Expected 74 posters in CSM_WING_MASTER_POOL, got ${window.CSM_WING_MASTER_POOL && window.CSM_WING_MASTER_POOL.length}`);
         imgs.forEach(img => {
           assert(img.getAttribute('src') && img.getAttribute('src').includes('./assets/'), 'Wing img must have pre-painted ./assets/ src');
         });
