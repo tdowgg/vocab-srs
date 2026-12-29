@@ -367,9 +367,10 @@
         const wasNoir = document.body.classList.contains('csm-ink-noir');
         if (wasNoir) window.toggleCsmNoirMode();
 
-        // Force instant state to inspect exact computed target filters
-        document.documentElement.classList.add('csm-noir-boot');
+        // Verify toggleCsmNoirMode toggles classes smoothly, then add csm-noir-boot to flush settled target styles
         window.toggleCsmNoirMode();
+        document.documentElement.classList.add('csm-noir-boot');
+        void document.body.offsetHeight;
         const btn = document.getElementById('csmNoirBtn');
         assert(
           document.documentElement.classList.contains('csm-ink-noir') &&
