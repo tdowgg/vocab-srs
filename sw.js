@@ -1,18 +1,18 @@
-const CACHE_NAME = 'dylan-srs-pwa-v30.2';
+const CACHE_NAME = 'dylan-srs-pwa-v31.0';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/base.v30.min.css',
-  './css/csm-theme.v30.min.css',
-  './js/01-state-tts.v30.min.js',
-  './js/02-srs-core.v30.min.js',
-  './js/03-review-combat.v30.min.js',
-  './js/04-vocab-sync-podcast.v30.min.js',
-  './js/05-csm-tactile.v30.min.js',
-  './js/06-v24-pro.v30.min.js',
-  './js/06-v26-pro.v30.min.js',
+  './css/base.v30.min.css?v=31',
+  './css/csm-theme.v30.min.css?v=31',
+  './js/01-state-tts.v30.min.js?v=31',
+  './js/02-srs-core.v30.min.js?v=31',
+  './js/03-review-combat.v30.min.js?v=31',
+  './js/04-vocab-sync-podcast.v30.min.js?v=31',
+  './js/05-csm-tactile.v30.min.js?v=31',
+  './js/06-v24-pro.v30.min.js?v=31',
+  './js/06-v26-pro.v30.min.js?v=31',
   './assets/banner-samurai.webp',
   './assets/banner-squad.png',
   './assets/csm-denji-run.png',
@@ -95,11 +95,25 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (
-    url.pathname.includes('/assets/') ||
     url.pathname.includes('/css/') ||
     url.pathname.includes('/js/') ||
     url.pathname.endsWith('/manifest.webmanifest')
   ) {
+    event.respondWith(
+      fetch(req)
+        .then((resp) => {
+          if (resp && resp.ok && resp.type === 'basic') {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  if (url.pathname.includes('/assets/')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req).then((cached) => {

@@ -38,11 +38,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
 
-  <link rel="preload" href="./css/base.v30.min.css" as="style" />
-  <link rel="preload" href="./css/csm-theme.v30.min.css" as="style" />
+  <link rel="preload" href="./css/base.v30.min.css?v=31" as="style" />
+  <link rel="preload" href="./css/csm-theme.v30.min.css?v=31" as="style" />
   <link rel="preload" href="./assets/banner-squad.png" as="image" />
-  <link rel="stylesheet" href="./css/base.v30.min.css" />
-  <link rel="stylesheet" href="./css/csm-theme.v30.min.css" />
+  <link rel="stylesheet" href="./css/base.v30.min.css?v=31" />
+  <link rel="stylesheet" href="./css/csm-theme.v30.min.css?v=31" />
   <script>try{if(localStorage.getItem('hanzi_csm_ink_noir_v11')==='1'){document.documentElement.classList.add('csm-ink-noir','csm-noir-boot');}}catch(e){}</script>
 </head>
 <body data-active-view="dashboard">
@@ -1122,10 +1122,6 @@
               <span class="mode-btn-title">2. Gõ tiếng Việt</span>
               <span class="mode-btn-sub">Hán tự → Nghĩa Việt</span>
             </button>
-            <button type="button" class="mode-btn" data-mode="dictation" data-click="setReviewMode('dictation')">
-              <span class="mode-btn-title">3. Nghe → Gõ Hán</span>
-              <span class="mode-btn-sub">Nghe phát âm → Gõ Hán</span>
-            </button>
           </div>
 
           <div class="review-subbar">
@@ -1376,8 +1372,9 @@
                   <tbody id="excelPreviewBody"></tbody>
                 </table>
               </div>
-              <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" data-click="clearExcelPreview()">Hủy</button>
+                <button class="btn btn-outline btn-sm" id="btnUpdateExistingExcel" style="display:none;" data-click="updateExistingCardsFromExcel()">🔄 Cập nhật nghĩa từ đã có</button>
                 <button class="btn btn-primary btn-sm" id="btnConfirmExcelImport" data-click="confirmExcelImport()">Xác nhận nhập vào kho</button>
               </div>
             </div>
@@ -2369,17 +2366,17 @@
 
 
   <!-- Modular Minified JS Bundles (v24 Architecture — Deferred In-Order Execution) -->
-  <script src="./js/01-state-tts.v30.min.js" defer></script>
-  <script src="./js/02-srs-core.v30.min.js" defer></script>
-  <script src="./js/03-review-combat.v30.min.js" defer></script>
-  <script src="./js/04-vocab-sync-podcast.v30.min.js" defer></script>
-  <script src="./js/05-csm-tactile.v30.min.js" defer></script>
-  <script src="./js/06-v24-pro.v30.min.js" defer></script>
-  <script src="./js/06-v26-pro.v30.min.js" defer></script>
+  <script src="./js/01-state-tts.v30.min.js?v=31" defer></script>
+  <script src="./js/02-srs-core.v30.min.js?v=31" defer></script>
+  <script src="./js/03-review-combat.v30.min.js?v=31" defer></script>
+  <script src="./js/04-vocab-sync-podcast.v30.min.js?v=31" defer></script>
+  <script src="./js/05-csm-tactile.v30.min.js?v=31" defer></script>
+  <script src="./js/06-v24-pro.v30.min.js?v=31" defer></script>
+  <script src="./js/06-v26-pro.v30.min.js?v=31" defer></script>
   <script>
     if (location.search.indexOf('selftest=1') !== -1) {
       var st = document.createElement('script');
-      st.src = './js/selftest.v30.js';
+      st.src = './js/selftest.v30.js?v=31';
       st.defer = true;
       document.body.appendChild(st);
     }

@@ -479,7 +479,31 @@
         ], 'TestMixed');
         assert(confirmBtn.disabled === false, 'Confirm button must enable when new words exist');
         assert(previewCnt.textContent.includes('1 từ mới') && previewCnt.textContent.includes('Bỏ qua 2'), `Unexpected mixed count: ${previewCnt.textContent}`);
-        assert(previewBody.textContent.includes('Đã tồn tại') && previewBody.textContent.includes('Trùng trong file'), 'Preview must flag both existing and in-batch duplicates');
+        assert(previewBody.textContent.includes('Đã có trong kho') && previewBody.textContent.includes('Trùng trong file'), 'Preview must flag both existing and in-batch duplicates');
+
+        // Case 2b: Updating existing cards' formatted Vietnamese meaning preserves 100% SRS progress
+        baseCard.interval = 14;
+        baseCard.repetitions = 4;
+        baseCard.fsrsS = 14.5;
+        const updateBtn = document.getElementById('btnUpdateExistingExcel');
+        processImportMatrix([
+          ['汉字', 'PINYIN', '越南语'],
+          ['清蒸', 'qīngzhēng', '1. Hấp thanh đạm (ví dụ: 清蒸鲈鱼 - cá vược hấp)']
+        ], 'TestUpdateMeaning');
+        assert(updateBtn && updateBtn.style.display !== 'none', 'Update existing meaning button must show when meaning differs');
+        updateExistingCardsFromExcel();
+        assert(state.cards.length === 2, 'Updating existing meanings must not create duplicate cards');
+        assert(baseCard.meaning.startsWith('1. Hấp thanh đạm'), 'Existing card meaning must be updated');
+        assert(baseCard.interval === 14 && baseCard.repetitions === 4 && baseCard.fsrsS === 14.5, 'SRS progress must stay 100% intact');
+        clearExcelPreview();
+
+        // Re-run Case 2 for mixed confirm test
+        processImportMatrix([
+          ['汉字', 'PINYIN', '越南语'],
+          ['清蒸', 'qīngzhēng', 'hấp'],
+          ['香茅蒸', 'xiāngmáo zhēng', 'hấp sả'],
+          ['香茅蒸 ', 'xiāngmáo zhēng', 'hấp sả (trùng trong batch)']
+        ], 'TestMixed');
 
         // Unchecking skipDuplicatesCheck updates preview live
         skipChk.checked = false;
@@ -520,13 +544,49 @@
         closeCardModal();
       });
 
+      // 29. 10-minute relearning cards always go strictly to the END of sessionQueue
+      run('29. Relearning (10-min repeat) cards stay strictly at the end of sessionQueue', () => {
+        const now = Date.now();
+        const r1 = createCardObject('普通一', 'pǔtōng yī', 'thường 1', '', DEFAULT_TAG);
+        const r2 = createCardObject('普通二', 'pǔtōng èr', 'thường 2', '', DEFAULT_TAG);
+        const r3 = createCardObject('普通三', 'pǔtōng sān', 'thường 3', '', DEFAULT_TAG);
+        const l1 = createCardObject('重学一', 'chóngxué yī', 'lặp 1', '', DEFAULT_TAG);
+        l1.interval = 0; l1.repetitions = 0; l1.lapses = 1; l1.lastReviewedAt = now - 660000; l1.nextReviewDate = now - 60000;
+        const l2 = createCardObject('重学二', 'chóngxué èr', 'lặp 2', '', DEFAULT_TAG);
+        l2.interval = 0; l2.repetitions = 0; l2.lapses = 1; l2.lastReviewedAt = now - 630000; l2.nextReviewDate = now - 30000;
+        state.cards = [l2, r1, l1, r2, r3];
+        reviewMode = 'typing';
+        reviewTagFilter = 'all';
+        customSessionLabel = '';
+        currentCard = null;
+        sessionCompletedIds.clear();
+        prepareReviewSession();
+        assert(sessionQueue.length === 5, `Expected 5 queued cards, got ${sessionQueue.length}`);
+        const lastTwo = sessionQueue.slice(-2);
+        assert(lastTwo[0] === l1.id && lastTwo[1] === l2.id, `Relearning cards must be strictly last in order [l1,l2], got ${JSON.stringify(sessionQueue)}`);
+        // After advancing to nextReviewCard, relearning cards must STILL stay strictly last
+        sessionQueue.shift();
+        nextReviewCard();
+        const lastTwoAfter = sessionQueue.slice(-2);
+        assert(lastTwoAfter[0] === l1.id && lastTwoAfter[1] === l2.id, `nextReviewCard must keep relearning cards strictly last, got ${JSON.stringify(sessionQueue)}`);
+      });
+
+      // 30. Mode 3 (3. Nghe -> Go Han / dictation) removed cleanly
+      run('30. Dictation mode button removed and setReviewMode rejects dictation', () => {
+        assert(!document.querySelector('.mode-btn[data-mode="dictation"]'), 'Dictation mode button must be removed');
+        assert(document.querySelectorAll('.mode-btn').length === 2, 'Mode switcher must have exactly 2 buttons');
+        reviewMode = 'typing';
+        setReviewMode('dictation');
+        assert(reviewMode === 'typing', `setReviewMode('dictation') must not activate dictation, got ${reviewMode}`);
+      });
+
       // Restore exact user state & localStorage cleanly
       Object.assign(state, JSON.parse(backupStateJson));
       localStorage.clear();
       Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
       if (typeof refreshAllViews === 'function') refreshAllViews();
 
-      const msg = `SELFTEST:PASS — ${passed.length}/28 assertions passed.`;
+      const msg = `SELFTEST:PASS — ${passed.length}/30 assertions passed.`;
       document.title = 'SELFTEST:PASS';
       showBanner(true, msg);
       console.info('[v30 SelfTest]', msg, passed);
@@ -538,7 +598,7 @@
         Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
         if (typeof refreshAllViews === 'function') refreshAllViews();
       } catch (_) {}
-      const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/28)`;
+      const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/30)`;
       document.title = `SELFTEST:FAIL:${err.message}`;
       showBanner(false, msg);
       console.error('[v30 SelfTest]', err);
