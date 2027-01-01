@@ -497,6 +497,14 @@
         assert(baseCard.interval === 14 && baseCard.repetitions === 4 && baseCard.fsrsS === 14.5, 'SRS progress must stay 100% intact');
         clearExcelPreview();
 
+        // Case 2c: Pasting a single data row whose meaning contains "chữ Hán" / "tiếng Trung" must NOT be mistaken for a header row
+        processImportMatrix([
+          ['竖', 'shù', '1. Dựng thẳng (ví dụ: 把旗杆竖起来 - dựng thẳng cột cờ)\n3. Nét sổ trong chữ Hán (ví dụ: 先写一竖 - viết một nét sổ trước)', '这张证书模板记得调成横版，不要用竖版打印。', 'Zhè zhāng...\n\nMẫu bằng khen...', '日常动作 · Hành động & Thao tác', 'Cấu tạo từ: Bộ 立']
+        ], 'TestHeaderFalsePositive');
+        assert(pendingExcelRows.length === 1 && pendingExcelRows[0].hanzi === '竖', `Row containing "chữ Hán" in meaning must parse as data row, got ${pendingExcelRows.length}`);
+        assert(confirmBtn.disabled === false, 'New word 竖 must be importable');
+        clearExcelPreview();
+
         // Re-run Case 2 for mixed confirm test
         processImportMatrix([
           ['汉字', 'PINYIN', '越南语'],
