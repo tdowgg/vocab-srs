@@ -440,13 +440,93 @@
         if (wasNoir) window.toggleCsmNoirMode();
       });
 
+      // 28. Duplicate Hanzi detection, live import filtering, modal block & file-input delegation
+      run('28. Duplicate Hanzi filter blocks existing words in both Excel/WPS import and Add Modal', () => {
+        assert(hanziDupKey(' 清蒸\u200B ') === hanziDupKey('清蒸'), 'hanziDupKey must ignore whitespace & zero-width chars');
+        assert(hanziDupKey('Ｔ恤') === hanziDupKey('t恤'), 'hanziDupKey must normalize NFKC & case');
+        assert(hanziDupKey('盆（子）') === hanziDupKey('盆(子)'), 'hanziDupKey must normalize fullwidth punctuation');
+        assert(hanziDupKey('当……时') === hanziDupKey('当...时'), 'hanziDupKey must unify ellipsis variants');
+        assert(hanziDupKey('当……时') !== hanziDupKey('当时'), 'hanziDupKey must not collide 当……时 with 当时');
+
+        const baseCard = createCardObject('清蒸', 'qīngzhēng', 'hấp thanh đạm', '', DEFAULT_TAG);
+        const secondCard = createCardObject('白灼', 'báizhuó', 'luộc sơ', '', DEFAULT_TAG);
+        state.cards = [baseCard, secondCard];
+
+        // A. Excel/WPS live preview + confirm skips existing & in-batch duplicates
+        const skipChk = document.getElementById('skipDuplicatesCheck');
+        const confirmBtn = document.getElementById('btnConfirmExcelImport');
+        const previewCnt = document.getElementById('excelPreviewCount');
+        const previewBody = document.getElementById('excelPreviewBody');
+        skipChk.checked = true;
+
+        // Case 1: All pasted rows already exist -> confirm button disabled, 0 imported
+        processImportMatrix([
+          ['汉字', 'PINYIN', '越南语'],
+          ['清蒸\u200B', 'qīngzhēng', 'hấp lại'],
+          [' 白灼 ', 'báizhuó', 'luộc lại']
+        ], 'TestAllDup');
+        assert(confirmBtn.disabled === true, 'Confirm button must disable when all pasted rows already exist');
+        assert(previewCnt.textContent.includes('không có từ mới'), `Unexpected count label: ${previewCnt.textContent}`);
+        confirmExcelImport();
+        assert(state.cards.length === 2, 'confirmExcelImport must not import when all rows are duplicates');
+
+        // Case 2: Mix of existing + new + in-batch duplicate -> imports only 1 new word
+        processImportMatrix([
+          ['汉字', 'PINYIN', '越南语'],
+          ['清蒸', 'qīngzhēng', 'hấp'],
+          ['香茅蒸', 'xiāngmáo zhēng', 'hấp sả'],
+          ['香茅蒸 ', 'xiāngmáo zhēng', 'hấp sả (trùng trong batch)']
+        ], 'TestMixed');
+        assert(confirmBtn.disabled === false, 'Confirm button must enable when new words exist');
+        assert(previewCnt.textContent.includes('1 từ mới') && previewCnt.textContent.includes('Bỏ qua 2'), `Unexpected mixed count: ${previewCnt.textContent}`);
+        assert(previewBody.textContent.includes('Đã tồn tại') && previewBody.textContent.includes('Trùng trong file'), 'Preview must flag both existing and in-batch duplicates');
+
+        // Unchecking skipDuplicatesCheck updates preview live
+        skipChk.checked = false;
+        skipChk.dispatchEvent(new Event('change', { bubbles: true }));
+        assert(confirmBtn.textContent.includes('(3)'), `Unchecking skipDuplicatesCheck must refresh count live: ${confirmBtn.textContent}`);
+        skipChk.checked = true;
+        skipChk.dispatchEvent(new Event('change', { bubbles: true }));
+        assert(confirmBtn.textContent.includes('1 từ mới'), `Re-checking skipDuplicatesCheck must re-filter live: ${confirmBtn.textContent}`);
+
+        confirmExcelImport();
+        assert(state.cards.length === 3, `Expected 3 cards after importing 1 new & skipping 2 dups, got ${state.cards.length}`);
+        assert(state.cards[0].hanzi === '香茅蒸', 'Only the new word 香茅蒸 should be added');
+
+        // B. Manual Add/Edit Modal strictly blocks duplicate Hanzi
+        const submitBtn = document.querySelector('#cardForm button[type="submit"]');
+        openCardModal();
+        document.getElementById('inHanzi').value = '清蒸 ';
+        document.getElementById('inPinyin').value = 'qīngzhēng';
+        document.getElementById('inMeaning').value = 'trùng';
+        checkModalHanziDuplicate();
+        assert(submitBtn.disabled === true, 'Modal submit button must disable on duplicate Hanzi');
+        saveCardFromModal({ preventDefault() {} });
+        assert(state.cards.length === 3, 'saveCardFromModal must block adding duplicate Hanzi');
+
+        // Editing an existing card without changing its Hanzi still succeeds
+        openCardModal(baseCard.id);
+        document.getElementById('inMeaning').value = 'hấp cách thủy';
+        saveCardFromModal({ preventDefault() {} });
+        assert(state.cards.find(c => c.id === baseCard.id).meaning === 'hấp cách thủy', 'Editing own card meaning must still work');
+
+        // Editing an existing card to collide with ANOTHER card is blocked
+        openCardModal(baseCard.id);
+        document.getElementById('inHanzi').value = '白灼';
+        checkModalHanziDuplicate();
+        assert(submitBtn.disabled === true, 'Editing card Hanzi to collide with another card must disable submit');
+        saveCardFromModal({ preventDefault() {} });
+        assert(state.cards.find(c => c.id === baseCard.id).hanzi === '清蒸', 'Colliding Hanzi rename must be blocked');
+        closeCardModal();
+      });
+
       // Restore exact user state & localStorage cleanly
       Object.assign(state, JSON.parse(backupStateJson));
       localStorage.clear();
       Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
       if (typeof refreshAllViews === 'function') refreshAllViews();
 
-      const msg = `SELFTEST:PASS — ${passed.length}/27 assertions passed.`;
+      const msg = `SELFTEST:PASS — ${passed.length}/28 assertions passed.`;
       document.title = 'SELFTEST:PASS';
       showBanner(true, msg);
       console.info('[v30 SelfTest]', msg, passed);
@@ -458,7 +538,7 @@
         Object.entries(backupLs).forEach(([k, v]) => localStorage.setItem(k, v));
         if (typeof refreshAllViews === 'function') refreshAllViews();
       } catch (_) {}
-      const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/27)`;
+      const msg = `SELFTEST:FAIL: ${err.message} (passed ${passed.length}/28)`;
       document.title = `SELFTEST:FAIL:${err.message}`;
       showBanner(false, msg);
       console.error('[v30 SelfTest]', err);

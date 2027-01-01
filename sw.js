@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dylan-srs-pwa-v30.1';
+const CACHE_NAME = 'dylan-srs-pwa-v30.2';
 
 const PRECACHE_URLS = [
   './',

@@ -1359,7 +1359,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <strong style="color:var(--crimson); font-size:0.9rem;" id="excelPreviewCount">0 dòng hợp lệ</strong>
                 <label style="font-size:0.82rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
-                  <input type="checkbox" id="skipDuplicatesCheck" checked />
+                  <input type="checkbox" id="skipDuplicatesCheck" checked data-change="renderExcelPreviewTable()" />
                   Bỏ qua chữ Hán đã tồn tại
                 </label>
               </div>
@@ -1378,7 +1378,7 @@
               </div>
               <div style="display:flex; gap:8px; justify-content:flex-end;">
                 <button class="btn btn-outline btn-sm" data-click="clearExcelPreview()">Hủy</button>
-                <button class="btn btn-primary btn-sm" data-click="confirmExcelImport()">Xác nhận nhập vào kho</button>
+                <button class="btn btn-primary btn-sm" id="btnConfirmExcelImport" data-click="confirmExcelImport()">Xác nhận nhập vào kho</button>
               </div>
             </div>
 
